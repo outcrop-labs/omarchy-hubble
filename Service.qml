@@ -110,7 +110,7 @@ Item {
   }
 
   function isSafeHubbleUrl(url) {
-    return /^https:\/\/esahubble\.org\/[A-Za-z0-9_\/.%-]+$/.test(String(url || ""))
+    return /^https:\/\/(esahubble\.org|esawebb\.org|science\.nasa\.gov)\/[A-Za-z0-9_\/.%-]+$/.test(String(url || ""))
   }
 
   function openUrl(url) {

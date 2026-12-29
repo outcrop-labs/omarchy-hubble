@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-hubble-wallpaper-index — Scans a Hubble wallpaper directory and enriches each image
-with its official NASA/ESA title, science description, and esahubble.org URL parsed
-from CREDITS.txt and Notable/CREDITS.txt.
+hubble-wallpaper-index — Scans the plugin's bundled default Hubble wallpapers AND any
+user/ComfyUI wallpaper directories, enriching every image with its official NASA/ESA title,
+science description, and esahubble.org / esawebb.org / science.nasa.gov URL parsed from
+CREDITS.txt and Notable/CREDITS.txt.
 
 Outputs a single JSON object to stdout for the outcrop.hubble Omarchy shell plugin.
 """
@@ -16,9 +17,11 @@ import re
 import sys
 from pathlib import Path
 
+PLUGIN_ROOT = Path(__file__).resolve().parent.parent
+BUNDLED_DIR = PLUGIN_ROOT / "wallpapers"
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
-ENTRY_RE = re.compile(r"^(\d{3})\s{2,}(.+)$")
-URL_RE = re.compile(r"^https://esahubble\.org/[^\s]+$")
+ENTRY_RE = re.compile(r"^(\d{3,4})\s{2,}(.+)$")
+URL_RE = re.compile(r"^https://(esahubble\.org|esawebb\.org|science\.nasa\.gov)/[^\s]+$")
 
 
 def _has_images(path: Path) -> bool:
@@ -30,43 +33,48 @@ def _has_images(path: Path) -> bool:
     return False
 
 
-def resolve_wallpaper_dir(explicit: str) -> Path:
+def resolve_user_wallpaper_dir(explicit: str) -> Path | None:
     if explicit:
-        return Path(os.path.expanduser(explicit))
+        p = Path(os.path.expanduser(explicit))
+        return p if p.is_dir() else None
     env_dir = os.environ.get("HUBBLE_WALLPAPER_DIR", "").strip()
     if env_dir:
-        return Path(os.path.expanduser(env_dir))
+        p = Path(os.path.expanduser(env_dir))
+        return p if p.is_dir() else None
 
     home = Path.home()
     candidates = [
         home / "ComfyUI" / "output" / "wallpaper",
         Path("/mnt/storage/comfyui/output/wallpaper"),
         home / "Pictures" / "Hubble-Wallpapers",
-        home / "Pictures" / "Hubble",
     ]
     for c in candidates:
         if _has_images(c):
             return c
-    return candidates[0]
+    return None
 
 
-def resolve_credits_dir(explicit: str, wallpaper_dir: Path) -> Path:
+def resolve_credits_dirs(explicit: str, user_wp_dir: Path | None) -> list[Path]:
+    dirs: list[Path] = []
+
+    def add(p: Path | None) -> None:
+        if p is None or not p.is_dir():
+            return
+        rp = p.resolve()
+        if rp not in dirs:
+            dirs.append(rp)
+
+    # Bundled CREDITS.txt first (base), then user directories override/extend
+    add(BUNDLED_DIR)
     if explicit:
-        return Path(os.path.expanduser(explicit))
+        add(Path(os.path.expanduser(explicit)))
     env_dir = os.environ.get("HUBBLE_SOURCE_DIR", "").strip()
     if env_dir:
-        return Path(os.path.expanduser(env_dir))
-
-    home = Path.home()
-    candidates = [
-        wallpaper_dir,
-        home / "Pictures" / "Hubble",
-        home / "Pictures" / "Hubble-Wallpapers",
-    ]
-    for c in candidates:
-        if (c / "CREDITS.txt").is_file() or (c / "Notable" / "CREDITS.txt").is_file():
-            return c
-    return home / "Pictures" / "Hubble"
+        add(Path(os.path.expanduser(env_dir)))
+    add(user_wp_dir)
+    add(Path.home() / "Pictures" / "Hubble")
+    add(Path.home() / "Pictures" / "Hubble-Wallpapers")
+    return dirs
 
 
 def parse_credits(credits_path: Path, subfolder: str = "") -> dict[str, dict]:
@@ -125,55 +133,71 @@ def parse_credits(credits_path: Path, subfolder: str = "") -> dict[str, dict]:
     return entries
 
 
-def build_index(wallpaper_dir: Path, credits_dir: Path) -> dict:
-    credits: dict[str, dict] = {}
-    credits.update(parse_credits(credits_dir / "CREDITS.txt", ""))
-    credits.update(parse_credits(credits_dir / "Notable" / "CREDITS.txt", "Notable"))
-
-    items: list[dict] = []
-    if wallpaper_dir.is_dir():
-        files = sorted(
-            p for p in wallpaper_dir.rglob("*")
-            if p.is_file()
-            and not p.name.startswith(".")
-            and p.suffix.lower() in IMAGE_EXTS
+def _scan_dir(base_dir: Path, credits: dict[str, dict], out_by_stem: dict[str, dict]) -> None:
+    if not base_dir.is_dir():
+        return
+    files = sorted(
+        p for p in base_dir.rglob("*")
+        if p.is_file()
+        and not p.name.startswith(".")
+        and p.suffix.lower() in IMAGE_EXTS
+    )
+    for p in files:
+        rel = p.relative_to(base_dir)
+        rel_stem = rel.with_suffix("").as_posix()
+        stem = p.stem
+        sub = "" if str(rel.parent) == "." else rel.parent.as_posix()
+        num_match = re.match(r"^(\d{3,4})\b", stem)
+        num_key = (
+            f"{sub}#{num_match.group(1)}"
+            if (sub and num_match)
+            else (f"#{num_match.group(1)}" if num_match else "")
         )
-        for p in files:
-            rel = p.relative_to(wallpaper_dir)
-            rel_stem = rel.with_suffix("").as_posix()
-            stem = p.stem
-            sub = "" if str(rel.parent) == "." else rel.parent.as_posix()
-            num_match = re.match(r"^(\d{3})\b", stem)
-            num_key = (
-                f"{sub}#{num_match.group(1)}"
-                if (sub and num_match)
-                else (f"#{num_match.group(1)}" if num_match else "")
-            )
 
-            meta = (
-                credits.get(rel_stem)
-                or credits.get(stem)
-                or (credits.get(num_key) if num_key else None)
-                or {
-                    "number": num_match.group(1) if num_match else "",
-                    "title": re.sub(r"^\d{3}\s+", "", stem)[:140],
-                    "description": "NASA/ESA Hubble Space Telescope archive image.",
-                    "url": "https://esahubble.org/images/archive/top100/",
-                    "collection": "Notable" if sub else "Hubble",
-                }
-            )
-            items.append({
-                "path": str(p),
-                "relStem": rel_stem,
-                "title": meta["title"],
-                "description": meta["description"],
-                "url": meta["url"],
-                "collection": meta["collection"],
-            })
+        meta = (
+            credits.get(rel_stem)
+            or credits.get(stem)
+            or (credits.get(num_key) if num_key else None)
+            or {
+                "number": num_match.group(1) if num_match else "",
+                "title": re.sub(r"^\d{3,4}\s+", "", stem)[:140],
+                "description": "NASA/ESA Hubble Space Telescope archive image.",
+                "url": "https://esahubble.org/images/archive/top100/",
+                "collection": "Notable" if sub else "Hubble",
+            }
+        )
+        out_by_stem[rel_stem] = {
+            "path": str(p),
+            "relStem": rel_stem,
+            "title": meta["title"],
+            "description": meta["description"],
+            "url": meta["url"],
+            "collection": meta["collection"],
+        }
 
+
+def build_index(explicit_wp: str, explicit_credits: str, bundled_only: bool) -> dict:
+    user_wp_dir = None if bundled_only else resolve_user_wallpaper_dir(explicit_wp)
+    credits_dirs = [BUNDLED_DIR] if bundled_only else resolve_credits_dirs(explicit_credits, user_wp_dir)
+
+    credits: dict[str, dict] = {}
+    for cdir in credits_dirs:
+        credits.update(parse_credits(cdir / "CREDITS.txt", ""))
+        credits.update(parse_credits(cdir / "Notable" / "CREDITS.txt", "Notable"))
+
+    # Load bundled default set first, then overlay user/ComfyUI wallpapers (same relStem
+    # upgrades to user's local copy, while extra user/Notable images join the pool).
+    by_stem: dict[str, dict] = {}
+    if not explicit_wp:
+        _scan_dir(BUNDLED_DIR, credits, by_stem)
+    if user_wp_dir is not None and user_wp_dir.resolve() != BUNDLED_DIR.resolve():
+        _scan_dir(user_wp_dir, credits, by_stem)
+
+    items = [by_stem[k] for k in sorted(by_stem)]
     return {
-        "wallpaperDir": str(wallpaper_dir),
-        "creditsDir": str(credits_dir),
+        "bundledDir": str(BUNDLED_DIR),
+        "userWallpaperDir": str(user_wp_dir) if user_wp_dir else "",
+        "creditsDirs": [str(d) for d in credits_dirs],
         "count": len(items),
         "items": items,
     }
@@ -181,13 +205,12 @@ def build_index(wallpaper_dir: Path, credits_dir: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Index Hubble wallpapers with ESA/Hubble credits metadata.")
-    parser.add_argument("--wallpaper-dir", default="", help="Directory containing rendered wallpapers")
-    parser.add_argument("--credits-dir", default="", help="Directory containing CREDITS.txt (and optional Notable/CREDITS.txt)")
+    parser.add_argument("--wallpaper-dir", default="", help="Optional user directory containing wallpapers (replaces bundled scan if set)")
+    parser.add_argument("--credits-dir", default="", help="Optional directory containing CREDITS.txt (and optional Notable/CREDITS.txt)")
+    parser.add_argument("--bundled-only", action="store_true", help="Only scan the plugin's bundled wallpapers/ directory")
     args = parser.parse_args()
 
-    wp_dir = resolve_wallpaper_dir(args.wallpaper_dir)
-    cr_dir = resolve_credits_dir(args.credits_dir, wp_dir)
-    json.dump(build_index(wp_dir, cr_dir), sys.stdout, ensure_ascii=False)
+    json.dump(build_index(args.wallpaper_dir, args.credits_dir, args.bundled_only), sys.stdout, ensure_ascii=False)
     sys.stdout.write("\n")
 
 

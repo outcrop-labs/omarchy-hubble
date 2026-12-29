@@ -1,0 +1,525 @@
+More Hubble press images are in the Notable folder next to this file.
+See Notable/CREDITS.txt for that set.
+The numbered files in this folder are the ESA/Hubble Top 100.
+
+Hubble Space Telescope — ESA/Hubble Top 100
+
+Official JPEGs from the ESA/Hubble Top 100, saved as released.
+Source: https://esahubble.org/images/archive/top100/
+Most files come from the official large-JPEG archive (September 2021):
+https://esahubble.org/static/images/zip/top100/top100-large.zip
+
+Two pictures on the current Top 100 page were not in that archive and were
+downloaded separately from ESA's CDN:
+  074 Cosmic Fireworks — large JPEG
+  091 Sharpest ever view of the Andromeda Galaxy — publication JPEG
+The full Andromeda mosaic is a separate multi-gigabyte file, not included here.
+
+These files were not denoised, resized, or watermark-stripped.
+Press images are already the processed pictures the science teams released.
+
+ESA/Hubble images are free to view. If you publish or reuse one, show that
+image's full credit line. The credit is on each image page and differs by picture.
+Typical form: NASA, ESA, and the processing team named on the page.
+Terms: https://esahubble.org/copyright/
+
+001  001 Hubble's View of Jupiter and Europa in August 2020.jpg
+     Hubble's View of Jupiter and Europa in August 2020
+     This latest image of Jupiter, taken by the NASA/ESA Hubble Space Telescope on 25 August 2020, was captured when the planet was 653 million kilometres from Earth. Hubble’s sharp view is giving researchers an updated weather report on the monster planet’s turbulent atmosphere, including a remarkable new storm brewing, and a cousin of the Great Red Spot changing colour — again. The new image also features Jupiter’s icy moon Europa.
+     https://esahubble.org/images/heic2017a/
+
+002  002 Tapestry of Blazing Starbirth.jpg
+     Tapestry of Blazing Starbirth
+     This image is one of the most photogenic examples of the many turbulent stellar nurseries the NASA/ESA Hubble Space Telescope has observed during its 30-year lifetime. The portrait features the giant nebula NGC 2014 and its neighbour NGC 2020 which together form part of a vast star-forming region in the Large Magellanic Cloud, a satellite galaxy of the Milky Way, approximately 163 000 light-years away.
+     https://esahubble.org/images/heic2007a/
+
+003  003 Westerlund 2 — Hubble’s 25th anniversary image.jpg
+     Westerlund 2 — Hubble’s 25th anniversary image
+     This NASA/ESA Hubble Space Telescope image of the cluster Westerlund 2 and its surroundings has been released to celebrate Hubble’s 25th year in orbit and a quarter of a century of new discoveries, stunning images and outstanding science.The image’s central region, containing the star cluster, blends visible-light data taken by the Advanced Camera for Surveys and near-infrared exposures taken by the Wide Field Camera 3. The surrounding region is composed of visible-light observations taken by the Advanced Camera for Surveys.
+     https://esahubble.org/images/heic1509a/
+
+004  004 New view of the Pillars of Creation — visible.jpg
+     New view of the Pillars of Creation — visible
+     The NASA/ESA Hubble Space Telescope has revisited one of its most iconic and popular images: the Eagle Nebula’s Pillars of Creation. This image shows the pillars as seen in visible light, capturing the multi-coloured glow of gas clouds, wispy tendrils of dark cosmic dust, and the rust-coloured elephants’ trunks of the nebula’s famous pillars.The dust and gas in the pillars is seared by the intense radiation from young stars and eroded by strong winds from massive nearby stars. With these new images comes better contrast and a clearer view for astronomers to study how the structure of the pillars is …
+     https://esahubble.org/images/heic1501a/
+
+005  005 Rings of Relativity.jpg
+     Rings of Relativity
+     The narrow galaxy elegantly curving around its spherical companion in this image is a fantastic example of a truly strange and very rare phenomenon. This image, taken with the NASA/ESA Hubble Space Telescope, depicts GAL-CLUS-022058s, located in the southern hemisphere constellation of Fornax (The Furnace). GAL-CLUS-022058s is the largest and one of the most complete Einstein rings ever discovered in our Universe. The object has been nicknamed by the Principal Investigator and his team who are studying this Einstein ring as the "Molten Ring", which alludes to its appearance and host constellation.First theorised to exist by Einstein in his general …
+     https://esahubble.org/images/potw2050a/
+
+006  006 Galaxy NGC 2525.jpg
+     Galaxy NGC 2525
+     Pictured here is the captivating galaxy NGC 2525. Located nearly 70 million light-years from Earth, this galaxy is part of the constellation of Puppis in the southern hemisphere. Together with the Carina and the Vela constellations, it makes up an image of the Argo from ancient greek mythology. Another kind of monster, a supermassive black hole, lurks at the centre of NGC 2525. Nearly every galaxy contains a supermassive black hole, which can range in mass from hundreds of thousands to billions of times the mass of the Sun. Hubble has captured a series of images of NGC2525 as part …
+     https://esahubble.org/images/heic2018b/
+
+007  007 Extreme star cluster bursts into life in new Hubble image.jpg
+     Extreme star cluster bursts into life in new Hubble image
+     The star-forming region NGC 3603 - seen here in the latest Hubble Space Telescope image - contains one of the most impressive massive young star clusters in the Milky Way. Bathed in gas and dust the cluster formed in a huge rush of star formation thought to have occurred around a million years ago. The hot blue stars at the core are responsible for carving out a huge cavity in the gas seen to the right of the star cluster in NGC 3603's centre.
+     https://esahubble.org/images/heic0715a/
+
+008  008 The Bubble Nebula.jpg
+     The Bubble Nebula
+     The Bubble Nebula, also known as NGC 7635, is an emission nebula located 8 000 light-years away. This stunning new image was observed by the NASA/ESA Hubble Space Telescope to celebrate its 26th year in space.
+     https://esahubble.org/images/heic1608a/
+
+009  009 Antennae Galaxies reloaded.jpg
+     Antennae Galaxies reloaded
+     The NASA/ESA Hubble Space Telescope has snapped the best ever image of the Antennae Galaxies. Hubble has released images of these stunning galaxies twice before, once using observations from its Wide Field and Planetary Camera 2 (WFPC2) in 1997, and again in 2006 from the Advanced Camera for Surveys (ACS). Each of Hubble’s images of the Antennae Galaxies has been better than the last, due to upgrades made during the famous servicing missions, the last of which took place in 2009.The galaxies — also known as NGC 4038 and NGC 4039 — are locked in a deadly embrace. Once normal, …
+     https://esahubble.org/images/potw1345a/
+
+010  010 New infrared view of the Horsehead Nebula — Hubble’s 23rd anniversary image.jpg
+     New infrared view of the Horsehead Nebula — Hubble’s 23rd anniversary image
+     This new Hubble image, captured and released to celebrate the telescope’s 23rd year in orbit, shows part of the sky in the constellation of Orion (The Hunter). Rising like a giant seahorse from turbulent waves of dust and gas is the Horsehead Nebula, otherwise known as Barnard 33.This image shows the region in infrared light, which has longer wavelengths than visible light and can pierce through the dusty material that usually obscures the nebula’s inner regions. The result is a rather ethereal and fragile-looking structure, made of delicate folds of gas — very different to the nebula’s appearance in visible …
+     https://esahubble.org/images/heic1307a/
+
+011  011 Magnetic monster NGC 1275.jpg
+     Magnetic monster NGC 1275
+     This stunning image of NGC 1275 was taken using the NASA/ESA Hubble Space Telescope's Advanced Camera for Surveys in July and August 2006. It provides amazing detail and resolution of the fragile filamentary structures, which show up as a reddish lacy structure surrounding the central bright galaxy NGC 1275. These filaments are cool despite being surrounded by gas that is around 55 million degrees Celsius hot. They are suspended in a magnetic field which maintains their structure and demonstrates how energy from the central black hole is transferred to the surrounding gas.By observing the filamentary structure, astronomers were, for the …
+     https://esahubble.org/images/heic0817a/
+
+012  012 Hubble sees galaxies galore.jpg
+     Hubble sees galaxies galore
+     Galaxies, galaxies everywhere - as far as the NASA/ESA Hubble Space Telescope can see. This view of nearly 10,000 galaxies is the deepest visible-light image of the cosmos. Called the Hubble Ultra Deep Field, this galaxy-studded view represents a "deep" core sample of the universe, cutting across billions of light-years.The snapshot includes galaxies of various ages, sizes, shapes, and colours. The smallest, reddest galaxies, about 100, may be among the most distant known, existing when the universe was just 800 million years old. The nearest galaxies - the larger, brighter, well-defined spirals and ellipticals - thrived about 1 billion years …
+     https://esahubble.org/images/heic0406a/
+
+013  013 The Stellar Forge.jpg
+     The Stellar Forge
+     An orange glow radiates from the centre of NGC 1792, the heart of this stellar forge. Captured by the NASA/ESA Hubble Space Telescope, this intimate view of NGC 1792 gives us some insight into this galactic powerhouse. The vast swathes of tell-tale blue seen throughout the galaxy indicate areas that are full of young, hot stars, and it is in the shades of orange, seen nearer the centre, that the older, cooler stars reside.Nestled in the constellation of Columba (The Dove), NGC 1792 is both a spiral galaxy, and a starburst galaxy. Within starburst galaxies, stars are forming at comparatively …
+     https://esahubble.org/images/potw2049a/
+
+014  014 Hubble mosaic of the majestic Sombrero Galaxy.jpg
+     Hubble mosaic of the majestic Sombrero Galaxy
+     NASA/ESA Hubble Space Telescope has trained its razor-sharp eye on one of the universe's most stately and photogenic galaxies, the Sombrero galaxy, Messier 104 (M104). The galaxy's hallmark is a brilliant white, bulbous core encircled by the thick dust lanes comprising the spiral structure of the galaxy. As seen from Earth, the galaxy is tilted nearly edge-on. We view it from just six degrees north of its equatorial plane. This brilliant galaxy was named the Sombrero because of its resemblance to the broad rim and high-topped Mexican hat.At a relatively bright magnitude of +8, M104 is just beyond the limit …
+     https://esahubble.org/images/opo0328a/
+
+015  015 Latest Saturn Portrait.jpg
+     Latest Saturn Portrait
+     The NASA/ESA Hubble Space Telescope’s Wide Field Camera 3 observed Saturn on 20 June 2019 as the planet made its closest approach to Earth this year, at approximately 1.36 billion kilometres away.
+     https://esahubble.org/images/heic1917a/
+
+016  016 New stars shed light on the past.jpg
+     New stars shed light on the past
+     This image depicts bright blue newly formed stars that are blowing a cavity in the centre of a fascinating star-forming region known as N90.The high energy radiation blazing out from the hot young stars in N90 is eroding the outer portions of the nebula from the inside, as the diffuse outer reaches of the nebula prevent the energetic outflows from streaming away from the cluster directly. Because N90 is located far from the central body of the Small Magellanic Cloud, numerous background galaxies in this picture can be seen, delivering a grand backdrop for the stellar newcomers. The dust in …
+     https://esahubble.org/images/heic0702a/
+
+017  017 Most detailed image of the Crab Nebula.jpg
+     Most detailed image of the Crab Nebula
+     This Hubble image gives the most detailed view of the entire Crab Nebula ever. The Crab is among the most interesting and well studied objects in astronomy.This image is the largest image ever taken with Hubble's WFPC2 camera. It was assembled from 24 individual exposures taken with the NASA/ESA Hubble Space Telescope and is the highest resolution image of the entire Crab Nebula ever made.
+     https://esahubble.org/images/heic0515a/
+
+018  018 Hubble's 28th birthday picture The Lagoon Nebula.jpg
+     Hubble's 28th birthday picture: The Lagoon Nebula
+     To celebrate its 28th anniversary in space the NASA/ESA Hubble Space Telescope took this amazing and colourful image of the Lagoon Nebula. The whole nebula, about 4000 light-years away, is an incredible 55 light-years wide and 20 light-years tall. This image shows only a small part of this turbulent star-formation region, about four light-years across.This stunning nebula was first catalogued in 1654 by the Italian astronomer Giovanni Battista Hodierna, who sought to record nebulous objects in the night sky so they would not be mistaken for comets. Since Hodierna’s observations, the Lagoon Nebula has been photographed and analysed by many …
+     https://esahubble.org/images/heic1808a/
+
+019  019 Spirals and supernovae.jpg
+     Spirals and supernovae
+     This stunning image from Hubble shows the majestic galaxy NGC 1015, found nestled within the constellation of Cetus (The Whale) 118 million light-years from Earth. In this image, we see NGC 1015 face-on, with its beautifully symmetrical swirling arms and bright central bulge creating a scene akin to a sparkling Catherine wheel firework.NGC 1015 has a bright, fairly large centre and smooth, tightly wound spiral arms and a central “bar” of gas and stars. This shape leads NGC 1015 to be classified as a barred spiral galaxy — just like our home, the Milky Way. Bars are found in around …
+     https://esahubble.org/images/potw1811a/
+
+020  020 Butterfly emerges from stellar demise in planetary nebula NGC 6302.jpg
+     Butterfly emerges from stellar demise in planetary nebula NGC 6302
+     This celestial object looks like a delicate butterfly. But it is far from serene.What resemble dainty butterfly wings are actually roiling cauldrons of gas heated to nearly 20 000 degrees Celsius. The gas is tearing across space at more than 950 000 kilometres per hour — fast enough to travel from Earth to the Moon in 24 minutes!A dying star that was once about five times the mass of the Sun is at the centre of this fury. It has ejected its envelope of gases and is now unleashing a stream of ultraviolet radiation that is making the cast-off material …
+     https://esahubble.org/images/heic0910h/
+
+021  021 Hubble's sharpest view of the Orion Nebula.jpg
+     Hubble's sharpest view of the Orion Nebula
+     This dramatic image offers a peek inside a cavern of roiling dust and gas where thousands of stars are forming. The image, taken by the Advanced Camera for Surveys (ACS) aboard NASA/ESA Hubble Space Telescope, represents the sharpest view ever taken of this region, called the Orion Nebula. More than 3,000 stars of various sizes appear in this image. Some of them have never been seen in visible light. These stars reside in a dramatic dust-and-gas landscape of plateaus, mountains, and valleys that are reminiscent of the Grand Canyon.The Orion Nebula is a picture book of star formation, from the …
+     https://esahubble.org/images/heic0601a/
+
+022  022 Young stars sculpt gas with powerful outflows.jpg
+     Young stars sculpt gas with powerful outflows
+     This Hubble Space Telescope view shows one of the most dynamic and intricately detailed star-forming regions in space, located 210,000 light-years away in the Small Magellanic Cloud (SMC), a satellite galaxy of our Milky Way. At the centre of the region is a brilliant star cluster called NGC 346. A dramatic structure of arched, ragged filaments with a distinct ridge surrounds the cluster. A torrent of radiation from the hot stars in the cluster NGC 346, at the centre of this Hubble image, eats into denser areas around it, creating a fantasy sculpture of dust and gas. The dark, intricately …
+     https://esahubble.org/images/heic0514a/
+
+023  023 Out of this whirl The Whirlpool Galaxy (M51) and companion galaxy.jpg
+     Out of this whirl: The Whirlpool Galaxy (M51) and companion galaxy
+     The graceful, winding arms of the majestic spiral galaxy M51 (NGC 5194) appear like a grand spiral staircase sweeping through space. They are actually long lanes of stars and gas laced with dust.This sharpest-ever image, taken in January 2005 with the Advanced Camera for Surveys aboard the NASA/ESA Hubble Space Telescope, illustrates a spiral galaxy's grand design, from its curving spiral arms, where young stars reside, to its yellowish central core, a home of older stars. The galaxy is nicknamed the Whirlpool because of its swirling structure.The Whirlpool's most striking feature is its two curving arms, a hallmark of so-called …
+     https://esahubble.org/images/heic0506a/
+
+024  024 The Eagle has risen stellar spire in the Eagle Nebula.jpg
+     The Eagle has risen: stellar spire in the Eagle Nebula
+     Appearing like a winged fairy-tale creature poised on a pedestal, this object is actually a billowing tower of cold gas and dust rising from a stellar nursery called the Eagle Nebula. The soaring tower is 9.5 light-years or about 90 trillion kilometres high, about twice the distance from our Sun to the next nearest star.Stars in the Eagle Nebula are born in clouds of cold hydrogen gas that reside in chaotic neighbourhoods, where energy from young stars sculpts fantasy-like landscapes in the gas. The tower may be a giant incubator for those newborn stars. A torrent of ultraviolet light from …
+     https://esahubble.org/images/heic0506b/
+
+025  025 Hubble spies cosmic dust bunnies.jpg
+     Hubble spies cosmic dust bunnies
+     Like dust bunnies that lurk in corners and under beds, surprisingly complex loops and blobs of cosmic dust lie hidden in the giant elliptical galaxy NGC 1316. This image made from data obtained with the NASA/ESA Hubble Space Telescope reveals the dust lanes and star clusters of this giant galaxy that give evidence that it was formed from a past merger of two gas-rich galaxies.
+     https://esahubble.org/images/opo0511a/
+
+026  026 Light continues to echo three years after stellar outburst.jpg
+     Light continues to echo three years after stellar outburst
+     The Hubble Space Telescope's latest image of the star V838 Monocerotis (V838 Mon) reveals dramatic changes in the illumination of surrounding dusty cloud structures. The effect, called a light echo, has been unveiling never-before-seen dust patterns ever since the star suddenly brightened for several weeks in early 2002.
+     https://esahubble.org/images/heic0503a/
+
+027  027 A poster-size image of the beautiful barred spiral galaxy NGC 1300.jpg
+     A poster-size image of the beautiful barred spiral galaxy NGC 1300
+     One of the largest Hubble Space Telescope images ever made of a complete galaxy is being unveiled today at the American Astronomical Society meeting in San Diego, Calif.The Hubble telescope captured a display of starlight, glowing gas, and silhouetted dark clouds of interstellar dust in this 4-foot-by-8-foot image of the barred spiral galaxy NGC 1300. NGC 1300 is considered to be prototypical of barred spiral galaxies. Barred spirals differ from normal spiral galaxies in that the arms of the galaxy do not spiral all the way into the center, but are connected to the two ends of a straight bar …
+     https://esahubble.org/images/opo0501a/
+
+028  028 A 'wallpaper' of distant galaxies is a stunning backdrop for a runaway galaxy.jpg
+     A 'wallpaper' of distant galaxies is a stunning backdrop for a runaway galaxy
+     Against a stunning backdrop of thousands of galaxies, this odd-looking galaxy with the long streamer of stars appears to be racing through space, like a runaway pinwheel firework.This picture of the galaxy UGC 10214 was taken by the Advanced Camera for Surveys (ACS), which was installed aboard the NASA/ESA Hubble Space Telescope in March during Servicing Mission 3B. Dubbed the 'Tadpole', this spiral galaxy is unlike the textbook images of stately galaxies. Its distorted shape was caused by a small interloper, a very blue, compact, galaxy visible in the upper left corner of the more massive Tadpole. The Tadpole resides …
+     https://esahubble.org/images/heic0206a/
+
+029  029 Hubble's newest camera images ghostly star-forming pillar of gas and dust.jpg
+     Hubble's newest camera images ghostly star-forming pillar of gas and dust
+     Resembling a nightmarish beast rearing its head from a crimson sea, this celestial object is actually just a pillar of gas and dust. Called the Cone Nebula (in NGC 2264) - so named because in ground-based images it has a conical shape - this monstrous pillar resides in a turbulent star-forming region. This picture, taken by the newly installed Advanced Camera for Surveys (ACS) aboard the NASA/ESA Hubble Space Telescope, shows the upper 2.5 light-years of the Cone, a height that equals 23 million roundtrips to the Moon. The entire pillar is seven light-years long.Radiation from hot, young stars (located …
+     https://esahubble.org/images/heic0206c/
+
+030  030 Hubble's newest camera takes a deep look at two merging galaxies.jpg
+     Hubble's newest camera takes a deep look at two merging galaxies
+     Advanced Camera for Surveys (ACS), the newest camera on NASA/ESA Hubble Space Telescope, has captured a spectacular pair of galaxies engaged in a celestial dance of cat and mouse or, in this case, mouse and mouse.Located 300 million light-years away in the constellation Coma Berenices, the colliding galaxies have been nicknamed "The Mice" because of the long tails of stars and gas emanating from each galaxy. Otherwise known as NGC 4676, the pair will eventually merge into a single giant galaxy.
+     https://esahubble.org/images/heic0206b/
+
+031  031 The Red Spider Nebula surfing in Sagittarius - not for the faint-hearted!.jpg
+     The Red Spider Nebula: surfing in Sagittarius - not for the faint-hearted!
+     Huge waves are sculpted in this two-lobed nebula some 3000 light-years away in the constellation of Sagittarius. This warm planetary nebula harbours one of the hottest stars known and its powerful stellar winds generate waves 100 billion kilometres high. The waves are caused by supersonic shocks, formed when the local gas is compressed and heated in front of the rapidly expanding lobes. The atoms caught in the shock emit the spectacular radiation seen in this image.
+     https://esahubble.org/images/heic0109a/
+
+032  032 Light and shadow in the Carina Nebula.jpg
+     Light and shadow in the Carina Nebula
+     Previously unseen details of a mysterious, complex structure within the Carina Nebula (NGC 3372) are revealed by this image of the 'Keyhole Nebula, ' obtained with the Hubble Space Telescope. The picture is a montage assembled from four different April 1999 telescope pointings with Hubble's Wide Field Planetary Camera 2, which used six different colour filters. The picture is dominated by a large, approximately circular feature, which is part of the Keyhole Nebula, named in the 19th century by Sir John Herschel. This region, about 8000 light-years from Earth, is located adjacent to the famous explosive variable star Eta Carinae, …
+     https://esahubble.org/images/opo0006a/
+
+033  033 Saturn in natural colours.jpg
+     Saturn in natural colours
+     The NASA/ESA Hubble Space Telescope has provided images of Saturn in many colors, from black-and-white, to orange, to blue, green, and red. But in this picture, image processing specialists have worked to provide a crisp, extremely accurate view of Saturn, which highlights the planet's pastel colors. Bands of subtle colour - yellows, browns, grays - distinguish differences in the clouds over Saturn, the second largest planet in the solar system.
+     https://esahubble.org/images/opo9828c/
+
+034  034 Hubble Celebrates its 31st anniversary with a magnificent view of AG Carinae.jpg
+     Hubble Celebrates its 31st anniversary with a magnificent view of AG Carinae
+     In celebration of the 31st anniversary of the launch of the NASA/ESA Hubble Space Telescope, astronomers aimed the celebrated observatory at one of the brightest stars seen in our galaxy to capture its beauty.The giant star featured in this latest Hubble Space Telescope anniversary image is waging a tug-of-war between gravity and radiation to avoid self-destruction. The star, called AG Carinae, is surrounded by an expanding shell of gas and dust. The nebula is about five light-years wide, which equals the distance from here to our nearest star, Alpha Centauri.
+     https://esahubble.org/images/heic2105a/
+
+035  035 Hubble view of Messier 106.jpg
+     Hubble view of Messier 106
+     This image combines Hubble observations of Messier 106 with additional information captured by amateur astronomers Robert Gendler and Jay GaBany. Gendler combined Hubble data with his own observations to produce this stunning colour image.Messier 106 is a relatively nearby spiral galaxy, a little over 20 million light-years away.
+     https://esahubble.org/images/heic1302a/
+
+036  036 Hubble snaps close-up of the Tarantula.jpg
+     Hubble snaps close-up of the Tarantula
+     Hubble has taken this stunning close-up shot of part of the Tarantula Nebula. This star-forming region of ionised hydrogen gas is in the Large Magellanic Cloud, a small galaxy which neighbours the Milky Way. It is home to many extreme conditions including supernova remnants and the heaviest star ever found. The Tarantula Nebula is the most luminous nebula of its type in the local Universe.
+     https://esahubble.org/images/heic1105a/
+
+037  037 Flocculent spiral NGC 2841.jpg
+     Flocculent spiral NGC 2841
+     Star formation is one of the most important processes in shaping the Universe; it plays a pivotal role in the evolution of galaxies and it is also in the earliest stages of star formation that planetary systems first appear.Yet there is still much that astronomers don’t understand, such as how do the properties of stellar nurseries vary according to the composition and density of gas present, and what triggers star formation in the first place? The driving force behind star formation is particularly unclear for a type of galaxy called a flocculent spiral, such as NGC 2841 shown here, which …
+     https://esahubble.org/images/heic1104a/
+
+038  038 Hubble captures view of “Mystic Mountain”.jpg
+     Hubble captures view of “Mystic Mountain”
+     This craggy fantasy mountaintop enshrouded by wispy clouds looks like a bizarre landscape from Tolkien’s The Lord of the Rings. The NASA/ESA Hubble Space Telescope image, which is even more dramatic than fiction, captures the chaotic activity atop a pillar of gas and dust, three light-years tall, which is being eaten away by the brilliant light from nearby bright stars. The pillar is also being assaulted from within, as infant stars buried inside it fire off jets of gas that can be seen streaming from towering peaks.This turbulent cosmic pinnacle lies within a tempestuous stellar nursery called the Carina Nebula, …
+     https://esahubble.org/images/heic1007a/
+
+039  039 Barred spiral galaxy NGC 6217.jpg
+     Barred spiral galaxy NGC 6217
+     This is the first image of a celestial object taken with the newly repaired Advanced Camera for Surveys (ACS). The camera was restored to operation during the STS-125 Servicing Mission to upgrade the NASA/ESA Hubble Space Telescope.The barred spiral galaxy NGC 6217 was photographed on 13 June and 8 July 2009, as part of the initial testing and calibration of Hubble’s ACS. The galaxy lies up to 90 million light-years away in the north circumpolar constellation Ursa Major.
+     https://esahubble.org/images/heic0910s/
+
+040  040 Galactic wreckage in Stephan's Quintet.jpg
+     Galactic wreckage in Stephan's Quintet
+     A clash among members of a famous galaxy quintet reveals an assortment of stars across a wide colour range, from young, blue stars to aging, red stars.This portrait of Stephan's Quintet, also known as the Hickson Compact Group 92, was taken by the new Wide Field Camera 3 (WFC3) aboard the NASA/ESA Hubble Space Telescope. Stephan's Quintet, as the name implies, is a group of five galaxies. The name, however, is a bit of a misnomer. Studies have shown that group member NGC 7320, at upper left, is actually a foreground galaxy that is about seven times closer to Earth …
+     https://esahubble.org/images/heic0910i/
+
+041  041 Dramatically backlit dust lanes in NGC 7049.jpg
+     Dramatically backlit dust lanes in NGC 7049
+     The NASA/ESA Hubble Space Telescope captured this image of NGC 7049 in the constellation of Indus, in the southern sky. A family of globular clusters appears as glittering spots dusted around the galaxy halo. Astronomers study the globular clusters in NGC 7049 to learn more about its formation and evolution. The dust lanes, which appear as a lacy web, are dramatically backlit by the millions of stars in the halo of NGC 7049.
+     https://esahubble.org/images/heic0905a/
+
+042  042 Holiday wishes from the Hubble Space Telescope.jpg
+     Holiday wishes from the Hubble Space Telescope
+     In the new Hubble image of the galaxy M74 we can also see a smattering of bright pink regions decorating the spiral arms. These are huge, relatively short-lived, clouds of hydrogen gas which glow due to the strong radiation from hot, young stars embedded within them; glowing pink regions of ionized hydrogen (hydrogen that has lost its electrons). These regions of star formation show an excess of light at ultraviolet wavelengths and astronomers call them HII regions.
+     https://esahubble.org/images/heic0719a/
+
+043  043 Star birth in the extreme.jpg
+     Star birth in the extreme
+     Hubble's view of the Carina Nebula shows star birth in a new level of detail. The fantasy-like landscape of the nebula is sculpted by the action of outflowing winds and scorching ultraviolet radiation from the monster stars that inhabit this inferno. In the process, these stars are shredding the surrounding material that is the last vestige of the giant cloud from which the stars were born.The immense nebula is an estimated 7,500 light-years away in the southern constellation Carina the Keel (of the old southern constellation Argo Navis, the ship of Jason and the Argonauts, from Greek mythology).This image is …
+     https://esahubble.org/images/heic0707a/
+
+044  044 Stellar nursery in the arms of NGC 1672.jpg
+     Stellar nursery in the arms of NGC 1672
+     The barred spiral galaxy NGC 1672, showing up clusters of hot young blue stars along its spiral arms, and clouds of hydrogen gas glowing in red. Delicate curtains of dust partially obscure and redden the light of the stars behind them. NGC 1672's symmetric look is emphasised by the four principal arms, edged by eye-catching dust lanes that extend out from the centre.
+     https://esahubble.org/images/heic0706a/
+
+045  045 ACS image of NGC 5866.jpg
+     ACS image of NGC 5866
+     This is a unique NASA/ESA Hubble Space Telescope view of the disk galaxy NGC 5866 tilted nearly edge-on to our line-of-sight.Hubble's sharp vision reveals a crisp dust lane dividing the galaxy into two halves. The image highlights the galaxy's structure: a subtle, reddish bulge surrounding a bright nucleus, a blue disk of stars running parallel to the dust lane, and a transparent outer halo.Some faint, wispy trails of dust can be seen meandering away from the disk of the galaxy out into the bulge and inner halo of the galaxy. The outer halo is dotted with numerous gravitationally bound clusters …
+     https://esahubble.org/images/opo0624a/
+
+046  046 The magnificent starburst galaxy Messier 82.jpg
+     The magnificent starburst galaxy Messier 82
+     This mosaic image of the magnificent starburst galaxy, Messier 82 (M82) is the sharpest wide-angle view ever obtained of M82. It is a galaxy remarkable for its webs of shredded clouds and flame-like plumes of glowing hydrogen blasting out from its central regions where young stars are being born 10 times faster than they are inside in our Milky Way Galaxy.
+     https://esahubble.org/images/heic0604a/
+
+047  047 Largest ever galaxy portrait - stunning HD image of Pinwheel Galaxy.jpg
+     Largest ever galaxy portrait - stunning HD image of Pinwheel Galaxy
+     This new Hubble image reveals the gigantic Pinwheel galaxy, one of the best known examples of "grand design spirals", and its supergiant star-forming regions in unprecedented detail. The image is the largest and most detailed photo of a spiral galaxy ever taken with Hubble.
+     https://esahubble.org/images/heic0602a/
+
+048  048 The Spirograph Nebula.jpg
+     The Spirograph Nebula
+     Glowing like a multi-faceted jewel, the planetary nebula IC 418 lies about 2000 light-years from Earth in the constellation Lepus. In this picture, the Hubble telescope reveals some remarkable textures weaving through the nebula. Their origin, however, is still uncertain.
+     https://esahubble.org/images/opo0028a/
+
+049  049 A grazing encounter between two spiral galaxies.jpg
+     A grazing encounter between two spiral galaxies
+     In the direction of the constellation Canis Major, two spiral galaxies pass by each other like majestic ships in the night. The near-collision has been caught in images taken by the NASA/ESA Hubble Space Telescope and its Wide Field Planetary Camera 2.
+     https://esahubble.org/images/opo9941a/
+
+050  050 Spiral Snapshot.jpg
+     Spiral Snapshot
+     The luminous heart of the galaxy M61 dominates this image, framed by its winding spiral arms threaded with dark tendrils of dust. As well as the usual bright bands of stars, the spiral arms of M61 are studded with ruby-red patches of light. Tell-tale signs of recent star formation, these glowing regions lead to M61’s classification as a starburst galaxy.Though the gleaming spiral of this galaxy makes for a spectacular sight, one of the most interesting features of M61 lurks unseen at the centre of this image. As well as widespread pockets of star formation, M61 hosts a supermassive black …
+     https://esahubble.org/images/potw2114a/
+
+051  051 Eye in the Sky.jpg
+     Eye in the Sky
+     This NASA/ESA Hubble Space Telescope Picture of the Week features NGC4826 — a spiral galaxy located 17 million light-years away in the constellation of Coma Berenices (Berenice’s Hair). This galaxy is often referred to as the “Black Eye”, or “Evil Eye”, galaxy because of the dark band of dust that sweeps across one side of its bright nucleus.NGC4826 is known by astronomers for its strange internal motion. The gas in the outer regions of this galaxy and the gas in its inner regions are rotating in opposite directions, which might be related to a recent merger. New stars are forming …
+     https://esahubble.org/images/potw2108a/
+
+052  052 A Pocketful of Stars.jpg
+     A Pocketful of Stars
+     Many colourful stars are packed close together in this image of the globular cluster NGC 1805, taken by the NASA/ESA Hubble Space Telescope. This tight grouping of thousands of stars is located near the edge of the Large Magellanic Cloud, a satellite galaxy of our own Milky Way. The stars orbit closely to one another, like bees swarming around a hive. In the dense centre of one of these clusters, stars are 100 to 1000 times closer together than the nearest stars are to our Sun, making planetary systems around them unlikely.The striking difference in star colours is illustrated beautifully …
+     https://esahubble.org/images/potw2036a/
+
+053  053 NGC 6302 and NGC 7027.jpg
+     NGC 6302 and NGC 7027
+     These two new images from the Hubble Space Telescope depict two nearby young planetary nebulae, NGC 6302, dubbed the Butterfly Nebula, and NGC 7027, which resembles a jewel bug. Both are among the dustiest planetary nebulae known and both contain unusually large masses of gas.
+     https://esahubble.org/images/heic2011a/
+
+054  054 Saturn and its rings in 2018.jpg
+     Saturn and its rings in 2018
+     The NASA/ESA Hubble Space Telescope was used to observe the planet on 6 June 2018, when Saturn was approximately 1.4 billion kilometres from Earth. Visible in this Hubble image are the classic rings as recorded by the very first astronomers to observe the planet with telescopes. From the outside in are the A ring with the Encke Gap, the Cassini Division, the B ring, and the C ring with the Maxwell Gap.Data from NASA’s Cassini mission suggest that the rings formed about 200 million years ago, roughly around the time of the dinosaurs during the Jurassic period. The gravitational disintegration …
+     https://esahubble.org/images/heic1814b/
+
+055  055 Hubble image of ESO 381-12.jpg
+     Hubble image of ESO 381-12
+     The ghostly shells of galaxy ESO 381-12 are captured here in a new image from the NASA/ESA Hubble Space Telescope, set against a backdrop of distant galaxies. The strikingly uneven structure and the clusters of stars that orbit around the galaxy suggest that ESO 381-12 may have been part of a dramatic collision sometime in its relatively recent past.
+     https://esahubble.org/images/heic1516a/
+
+056  056 Hubble image of the Ring Nebula (Messier 57).jpg
+     Hubble image of the Ring Nebula (Messier 57)
+     This new image shows the dramatic shape and colour of the Ring Nebula, otherwise known as Messier 57.From Earth’s perspective, the nebula looks like a simple elliptical shape with a shaggy boundary. However, new observations combining existing ground-based data with new NASA/ESA Hubble Space Telescope data show that the nebula is shaped like a distorted doughnut. This doughnut has a rugby-ball-shaped region of lower-density material slotted into in its central “gap”, stretching towards and away from us.
+     https://esahubble.org/images/heic1310a/
+
+057  057 Collision leaves giant Jupiter bruised.jpg
+     Collision leaves giant Jupiter bruised
+     This Hubble picture, taken on 23 July, is the first full-disc, natural-colour image of Jupiter made with Hubble's new camera, the Wide Field Camera 3 (WFC3). It is the sharpest visible-light picture of Jupiter since the New Horizons spacecraft flew by that planet in 2007. Each pixel in this high-resolution image spans about 119 kilometres in Jupiter's atmosphere. Jupiter was more than 600 million kilometres from Earth when the images were taken.The dark smudge at bottom right is debris from a comet or asteroid that plunged into Jupiter's atmosphere and disintegrated.In addition to the fresh impact, the image reveals a …
+     https://esahubble.org/images/heic0910q/
+
+058  058 Hubble studies sequences of star formation in neighbouring galaxy.jpg
+     Hubble studies sequences of star formation in neighbouring galaxy
+     The NASA/ESA Hubble Space Telescope captures the iridescent tapestry of star birth in a neighbouring galaxy in this panoramic view of glowing gas, dark dust clouds, and young, hot stars. The star-forming region, catalogued as N11B lies in the Large Magellanic Cloud (LMC), located only 160,000 light-years from Earth. With its high resolution, the Hubble Space Telescope is able to view details of star formation in the LMC as easily as ground-based telescopes are able to observe stellar formation within our own Milky Way galaxy.Our neighbourhood galaxy the Large Magellanic Cloud (LMC) lies in the Constellation of Dorado and is …
+     https://esahubble.org/images/heic0411a/
+
+059  059 Galaxy playing twister.jpg
+     Galaxy playing twister
+     The Hubble telescope has captured an image of an unusual edge-on galaxy, revealing remarkable details of its warped dusty disk and showing how colliding galaxies spawn the formation of new generations of stars. The dust and spiral arms of normal spiral galaxies, like our own Milky Way, appear flat when viewed edge-on. This Hubble Heritage image of ESO 510-G13 shows a galaxy that, by contrast, has an unusual twisted disk structure, first seen in ground-based photographs.
+     https://esahubble.org/images/opo0123a/
+
+060  060 Through the Clouds.jpg
+     Through the Clouds
+     Nestled amongst the vast clouds of star-forming regions like this one lie potential clues about the formation of our own Solar System. This week’s NASA/ESA Hubble Space Telescope Picture of the Week features AFGL 5180, a beautiful stellar nursery located in the constellation of Gemini (The Twins). At the centre of the image, a massive star is forming and blasting cavities through the clouds with a pair of powerful jets, extending to the top right and bottom left of the image. Light from this star is mostly escaping and reaching us by illuminating these cavities, like a lighthouse piercing through …
+     https://esahubble.org/images/potw2110a/
+
+061  061 Jupiter's swirling colourful clouds.jpg
+     Jupiter's swirling colourful clouds
+     This image of Jupiter was taken when the planet was at a distance of 670 million kilometres from Earth. The NASA/ESA Hubble Space Telescope reveals the intricate, detailed beauty of Jupiter’s clouds as arranged into bands of different latitudes. These bands are produced by air flowing in different directions at various latitudes. Lighter coloured areas, called zones, are high-pressure where the atmosphere rises. Darker low-pressure regions where air falls are called belts. Constantly stormy weather occurs where these opposing east-to-west and west-to-east flows interact. The planet’s trademark, the Great Red Spot, is a long-lived storm roughly the diameter of Earth. …
+     https://esahubble.org/images/heic1708a/
+
+062  062 Turquoise-tinted plumes in the Large Magellanic Cloud.jpg
+     Turquoise-tinted plumes in the Large Magellanic Cloud
+     The brightly glowing plumes seen in this image are reminiscent of an underwater scene, with turquoise-tinted currents and nebulous strands reaching out into the surroundings.However, this is no ocean. This image actually shows part of the Large Magellanic Cloud (LMC), a small nearby galaxy that orbits our galaxy, the Milky Way, and appears as a blurred blob in our skies. The NASA/ESA Hubble Space Telescope has peeked many times into this galaxy, releasing stunning images of the whirling clouds of gas and sparkling stars (opo9944a, heic1301, potw1408a).This image shows part of the Tarantula Nebula's outskirts. This famously beautiful nebula, located …
+     https://esahubble.org/images/potw1441a/
+
+063  063 New Hubble image of NGC 2174.jpg
+     New Hubble image of NGC 2174
+     To celebrate its 24th year in orbit, the NASA/ESA Hubble Space Telescope has released this beautiful new image of part of NGC 2174, also known as the Monkey Head Nebula.NGC 2174 lies about 6400 light-years away in the constellation of Orion (The Hunter). Hubble previously viewed this part of the sky back in 2011 — the colourful region is filled with young stars embedded within bright wisps of cosmic gas and dust.This portion of the Monkey Head Nebula was imaged in the infrared using Hubble's Wide Field Camera 3.
+     https://esahubble.org/images/heic1406a/
+
+064  064 Hubble image of Messier 77.jpg
+     Hubble image of Messier 77
+     The NASA/ESA Hubble Space Telescope has captured this vivid image of spiral galaxy Messier 77 — a galaxy in the constellation of Cetus, some 45 million light-years away from us. The streaks of red and blue in the image highlight pockets of star formation along the pinwheeling arms, with dark dust lanes stretching across the galaxy’s starry centre. The galaxy belongs to a class of galaxies known as Seyfert galaxies, which have highly ionised gas surrounding an intensely active centre.
+     https://esahubble.org/images/heic1305a/
+
+065  065 Spectacular Hubble view of Centaurus A.jpg
+     Spectacular Hubble view of Centaurus A
+     Centaurus A, also known as NGC 5128, is well known for its dramatic dusty lanes of dark material. Hubble’s new observations, using its most advanced instrument, the Wide Field Camera 3, are the most detailed ever made of this galaxy. They have been combined here in a multi-wavelength image which reveals never-before-seen detail in the dusty portion of the galaxy.As well as features in the visible spectrum, this composite shows ultraviolet light, which comes from young stars, and near-infrared light, which lets us glimpse some of the detail otherwise obscured by the dust.
+     https://esahubble.org/images/heic1110a/
+
+066  066 Abell 2218.jpg
+     Abell 2218
+     The picture shows Abell 2218, a rich galaxy cluster composed of thousands of individual galaxies. It sits about 2.1 billion light-years from the Earth (redshift 0.17) in the northern constellation of Draco. When used by astronomers as a powerful gravitational lens to magnify distant galaxies, the cluster allows them to peer far into the Universe. However, it not only magnifies the images of hidden galaxies, but also distorts them into long, thin arcs.Several arcs in the image can be studied in detail thanks to Hubble's sharp vision. Multiple distorted images of the same galaxies can be identified by comparing the …
+     https://esahubble.org/images/heic0814a/
+
+067  067 A reflection nebula in Orion.jpg
+     A reflection nebula in Orion
+     Just weeks after NASA astronauts repaired the Hubble Space Telescope in December 1999, the Hubble Heritage Project snapped this picture of NGC 1999, a nebula in the constellation Orion. The Heritage astronomers, in collaboration with scientists in Texas and Ireland, used Hubble's Wide Field Planetary Camera 2 (WFPC2) to obtain this colour image.
+     https://esahubble.org/images/opo0010a/
+
+068  068 True colour image of impact zones D and G.jpg
+     True colour image of impact zones D and G
+     This true colour image of the giant planet Jupiter, by NASA and ESA's Hubble Space Telescope, reveals the impact sites of fragments 'D' and 'G' from Comet Shoemaker-Levy 9.
+     https://esahubble.org/images/opo9433a/
+
+069  069 The Death of a Star.jpg
+     The Death of a Star
+     This atmospheric Picture of the Week, taken with the NASA/ESA Hubble Space Telescope, shows a dark, gloomy scene in the constellation of Gemini (The Twins). The subject of this image confused astronomers when it was first studied — rather than being classified as a single object, it was instead recorded as two objects, owing to its symmetrical lobed structure (known as NGC 2371 and NGC 2372, though sometimes referred to together as NGC 2371/2). These two lobes are visible to the upper right and lower left of the frame, and together form something known as a planetary nebula. Despite the …
+     https://esahubble.org/images/potw1933a/
+
+070  070 The Inky Abyss.jpg
+     The Inky Abyss
+     Although it looks more like an entity seen through a microscope than a telescope, this rounded object, named NGC 2022, is certainly no alga or tiny, blobby jellyfish. Instead, it is a vast orb of gas in space, cast off by an ageing star. The star is visible in the orb's centre, shining through the gases it formerly held onto for most of its stellar life. When stars like the Sun grow advanced in age, they expand and glow red. These so-called red giants then begin to lose their outer layers of material into space. More than half of such …
+     https://esahubble.org/images/potw1932a/
+
+071  071 Different generations.jpg
+     Different generations
+     Star clusters are common structures throughout the Universe, each made up of hundreds of thousands of stars all bound together by gravity. This star-filled image, taken with the NASA/ESA Hubble Space Telescope’s Wide Field Camera 3 (WFC3), shows one of them: NGC 1866.NGC 1866 is found at the very edges of the Large Magellanic Cloud, a small galaxy located near to the Milky Way. The cluster was discovered in 1826 by Scottish astronomer James Dunlop, who catalogued thousands of stars and deep-sky objects during his career.However, NGC 1866 is no ordinary cluster. It is a surprisingly young globular cluster situated …
+     https://esahubble.org/images/potw1847a/
+
+072  072 Twins with differences.jpg
+     Twins with differences
+     This NASA/ESA Hubble Space Telescope image shows a spiral galaxy known as NGC 7331. First spotted by the prolific galaxy hunter William Herschel in 1784, NGC 7331 is located about 45 million light-years away in the constellation of Pegasus (The Winged Horse). Facing us partially edge-on, the galaxy showcases it’s beautiful arms which swirl like a whirlpool around its bright central region.Astronomers took this image using Hubble’s Wide Field Camera 3 (WFC3), as they were observing an extraordinary exploding star — a supernova — which can still be faintly seen as a tiny red dot near the galaxy’s central yellow …
+     https://esahubble.org/images/potw1805a/
+
+073  073 Starburst galaxy Messier 94.jpg
+     Starburst galaxy Messier 94
+     This image shows the galaxy Messier 94, which lies in the small northern constellation of the Hunting Dogs, about 16 million light-years away.Within the bright ring around Messier 94 new stars are forming at a high rate and many young, bright stars are present within it – thanks to this, this feature is called a starburst ring.The cause of this peculiarly shaped star-forming region is likely a pressure wave going outwards from the galactic centre, compressing the gas and dust in the outer region. The compression of material means the gas starts to collapse into denser clouds. Inside these dense …
+     https://esahubble.org/images/potw1542a/
+
+074  074 Cosmic Fireworks.jpg
+     Cosmic Fireworks
+     This NASA/ESA Hubble Space Telescope Picture of the Week features the galaxy NGC 6984, an elegant spiral galaxy in the constellation Indus roughly 200 million light-years away from Earth. The galaxy is a familiar sight for Hubble, having already been captured in 2013. The sweeping spiral arms are threaded through with a delicate tracery of dark lanes of gas and dust, and studded with bright stars and luminous star-forming regions.These new observations were made following an extremely rare astronomical event — a double supernova in NGC 6984. Supernovae are unimaginably violent explosions on a truly vast scale, precipitated by the …
+     https://esahubble.org/images/potw2144a/
+
+075  075 Jupiter’s Colourful Palette.jpg
+     Jupiter’s Colourful Palette
+     The NASA/ESA Hubble Space Telescope reveals the intricate, detailed beauty of Jupiter’s clouds in this new image taken on 27 June 2019 by Hubble’s Wide Field Camera 3, when the planet was 644 million kilometres from Earth — its closest distance this year. The image features the planet’s trademark Great Red Spot and a more intense colour palette in the clouds swirling in the planet’s turbulent atmosphere than seen in previous years.The observations of Jupiter form part of the Outer Planet Atmospheres Legacy (OPAL) programme.
+     https://esahubble.org/images/heic1914a/
+
+076  076 Bucking the trend.jpg
+     Bucking the trend
+     This luminous orb is the galaxy NGC 4621, better known as Messier 59. As this latter moniker indicates, the galaxy was listed in the famous catalogue of deep-sky objects compiled by French comet-hunter Charles Messier in 1779. However, German astronomer Johann Gottfried Koehler is credited with discovering the galaxy just days before Messier added it to his collection. Modern observations show that Messier 59 is an elliptical galaxy, one of the three main kinds of galaxies along with spirals and irregulars. Ellipticals tend to be the most evolved of the trio, full of old, red stars and exhibiting little or …
+     https://esahubble.org/images/potw1921a/
+
+077  077 The Crab of the Southern Sky.jpg
+     The Crab of the Southern Sky
+     The Southern Crab Nebula — Hubble’s 29th anniversary image.
+     https://esahubble.org/images/heic1907a/
+
+078  078 25 years of stunning definition.jpg
+     25 years of stunning definition
+     This stunning spiral galaxy is Messier 100 in the constellation Coma Berenices, captured here by the NASA/ESA Hubble Space Telescope — not for the first time. Among Hubble’s most striking images of Messier 100 are a pair taken just over a month apart, before and after Servicing Mission 1, which took place 25 years ago in December 1993.After Hubble was launched, the astronomers and engineers operating the telescope found that the images it returned were fuzzy, as if it were out of focus. In fact, that was exactly what was happening. Hubble’s primary mirror functions like a satellite dish; its …
+     https://esahubble.org/images/potw1850a/
+
+079  079 Clusters within clusters.jpg
+     Clusters within clusters
+     This image, from the NASA/ESA Hubble Space Telescope’s Advanced Camera for Surveys (ACS), reveals thousands of globular clusters lying at the core of a galaxy cluster. It was created by a Hubble survey that drew on data from three of the telescope’s separate observing programmes to explore the centre of the Coma cluster, a huge gathering of over 1000 galaxies, about 320 million light-years away, all bound together by gravity.Astronomers spotted over 22 000 globular clusters, some of which had formed a bridge connecting a pair of well-known interacting galaxies (NGC 4889 and NGC 4874). A globular cluster is a …
+     https://esahubble.org/images/potw1849a/
+
+080  080 Mars and Saturn close to opposition.jpg
+     Mars and Saturn close to opposition
+     This image shows the recent observations of the planets Mars and Saturn made with the NASA/ESA Hubble Space Telescope. The observations of both objects were made in June and July 2018 and show the planets close to their opposition.Hubble’s high-resolution images of the planets and moons in our Solar System can only be surpassed by pictures taken from spacecraft that actually visit them. Hubble even has one advantage over these probes: it can look at these objects periodically and observe them over much longer periods than any passing probe could.Hubble’s first observations of Mars date back as far 1991 and …
+     https://esahubble.org/images/heic1814a/
+
+081  081 Peculiar galaxy NGC 3256.jpg
+     Peculiar galaxy NGC 3256
+     This image, taken with the Wide Field Camera 3 (WFC3) and the Advanced Camera for Surveys (ACS), both installed on the NASA/ESA Hubble Space Telescope, shows the peculiar galaxy NGC 3256. The galaxy is about 100 million light-years from Earth and is the result of a past galactic merger, which created its distorted appearance. As such, NGC 3256 provides an ideal target to investigate starbursts that have been triggered by galaxy mergers.Another image of NGC 3256 was already released in 2008, as part of a collection of interacting galaxies, created for Hubble’s 18th birthday.
+     https://esahubble.org/images/heic1811a/
+
+082  082 A green cosmic arc.jpg
+     A green cosmic arc
+     This NASA/ESA Hubble Space Telescope image shows a cluster of hundreds of galaxies located about 7.5 billion light-years from Earth. The brightest galaxy within this cluster named SDSS J1156+1911 and known as the Brightest Cluster Galaxy (BCG), is visible in the lower middle of the frame. It was discovered by the Sloan Giant Arcs Survey which studied data maps covering huge parts of the sky from the Sloan Digital Sky Survey: it found more than 70 galaxies that look to be significantly affected by a cosmic phenomenon known as gravitational lensing.Gravitational lensing is one of the predictions of Albert Einstein's …
+     https://esahubble.org/images/potw1822a/
+
+083  083 A ghostly galaxy lacking dark matter.jpg
+     A ghostly galaxy lacking dark matter
+     NGC 1052-DF2 resides about 65 million light-years away in the NGC 1052 Group, which is dominated by a massive elliptical galaxy called NGC 1052.This large, fuzzy-looking galaxy is so diffuse that astronomers can clearly see distant galaxies behind it. This ghostly galaxy is not well-formed. It does not look like a typical spiral galaxy, but it does not look like an elliptical galaxy either. Based on the colours of its globular clusters, the galaxy is about 10 billion years old. However, even the globular clusters are strange: they are twice as large as typical groups of stars.All of these oddities …
+     https://esahubble.org/images/heic1806a/
+
+084  084 Standout stars.jpg
+     Standout stars
+     This image from the NASA/ESA Hubble Space Telescope reveals a glistening and ancient globular cluster named NGC 3201 — a gathering of hundreds of thousands of stars bound together by gravity. NGC 3201 was discovered in 1826 by the Scottish astronomer James Dunlop, who described it as a “pretty large, pretty bright” object that becomes “rather irregular” towards its centre.Globular clusters are found around all large galaxies, but their origin and role in galaxy formation remain tantalisingly unclear. Astronomers recently discovered a black hole lurking at the heart of NGC 3201 — its position was revealed by the strange movements …
+     https://esahubble.org/images/potw1804a/
+
+085  085 A snowstorm of stars.jpg
+     A snowstorm of stars
+     It’s beginning to look a lot like Christmas in this NASA/ESA Hubble Space Telescope image of a blizzard of stars, which resembles a swirling storm in a snow globe.These stars make up the globular cluster Messier 79, located about 40 000 light-years from Earth in the constellation of Lepus (The Hare). Globular clusters are gravitationally bound groupings of up to one million stars. These giant “star globes” contain some of the oldest stars in our galaxy. Messier 79 is no exception; it contains about 150 000 stars, packed into an area measuring just roughly 120 light-years across.This 11.7-billion-year-old star cluster …
+     https://esahubble.org/images/potw1751a/
+
+086  086 NGC 1512 and NGC 1510.jpg
+     NGC 1512 and NGC 1510
+     This composite image, created out of two different pointings from Hubble, shows the barred spiral galaxy NGC 1512 (left) and the dwarf galaxy NGC 1510 (right). Both galaxies are about 30 million light-years away from Earth and currently in the process of merging. At the end of this process NGC 1512 will have cannibalised its smaller companion.
+     https://esahubble.org/images/heic1712a/
+
+087  087 Alien aurorae on Uranus.jpg
+     Alien aurorae on Uranus
+     Ever since Voyager 2 beamed home spectacular images of the planets in the 1980s, planet-lovers have been hooked on extra-terrestrial aurorae. Aurorae are caused by streams of charged particles like electrons, that come from various origins such as solar winds, the planetary ionosphere, and moon volcanism. They become caught in powerful magnetic fields and are channelled into the upper atmosphere, where their interactions with gas particles, such as oxygen or nitrogen, set off spectacular bursts of light.The alien aurorae on Jupiter and Saturn are well-studied, but not much is known about the aurorae of the giant ice planet Uranus. In …
+     https://esahubble.org/images/potw1714a/
+
+088  088 Revisiting the Veil Nebula.jpg
+     Revisiting the Veil Nebula
+     This image shows a small section of the Veil Nebula, as it was observed by the NASA/ESA Hubble Space Telescope. This section of the outer shell of the famous supernova remnant is in a region known as NGC 6960 or — more colloquially — the Witch’s Broom Nebula.
+     https://esahubble.org/images/heic1520a/
+
+089  089 The Twin Jet Nebula.jpg
+     The Twin Jet Nebula
+     The Twin Jet Nebula, or PN M2-9, is a striking example of a bipolar planetary nebula. Bipolar planetary nebulae are formed when the central object is not a single star, but a binary system, Studies have shown that the nebula’s size increases with time, and measurements of this rate of increase suggest that the stellar outburst that formed the lobes occurred just 1200 years ago.
+     https://esahubble.org/images/heic1518a/
+
+090  090 Hubble image of NGC 7714.jpg
+     Hubble image of NGC 7714
+     NGC 7714 is a spiral galaxy 100 million light-years from Earth — a relatively close neighbour in cosmic terms.The galaxy has witnessed some violent and dramatic events in its recent past. Tell-tale signs of this brutality can be seen in NGC 7714's strangely shaped arms, and in the smoky golden haze that stretches out from the galactic centre — caused by an ongoing merger with its smaller galactic companion NGC 7715, which is out of the frame of this image.
+     https://esahubble.org/images/heic1503a/
+
+091  091 Sharpest ever view of the Andromeda Galaxy.jpg
+     Sharpest ever view of the Andromeda Galaxy
+     This image, captured with the NASA/ESA Hubble Space Telescope, is the largest and sharpest image ever taken of the Andromeda galaxy — otherwise known as M31.This is a cropped version of the full image and has 1.5 billion pixels. You would need more than 600 HD television screens to display the whole image.It is the biggest Hubble image ever released and shows over 100 million stars and thousands of star clusters embedded in a section of the galaxy’s pancake-shaped disc stretching across over 40 000 light-years.This image is too large to be easily displayed at full resolution and is best …
+     https://esahubble.org/images/heic1502a/
+
+092  092 Spiral galaxy M81.jpg
+     Spiral galaxy M81
+     This NASA/ESA Hubble Space Telescope photo shows the majestic spiral galaxy M81.In the midsts of this galaxy is the supernova 1993J which was recently found to have a companion star which had been hidden in the glow of the supernova for 21 years. The location of the supernova can be seen in the annotated version of this image.Links:NASA Press releaseArtist's impression of supernova 1993JSupernova 1993J in spiral galaxy M81Supernova 1993JScenario for Type IIb supernova 1993J
+     https://esahubble.org/images/opo1438b/
+
+093  093 Jupiter and its shrunken Great Red Spot.jpg
+     Jupiter and its shrunken Great Red Spot
+     This full-disc image of Jupiter was taken on 21 April 2014 with Hubble's Wide Field Camera 3 (WFC3).
+     https://esahubble.org/images/heic1410a/
+
+094  094 Hubble image of variable star RS Puppis.jpg
+     Hubble image of variable star RS Puppis
+     This Hubble image shows RS Puppis, a type of variable star known as a Cepheid variable. As variable stars go, Cepheids have comparatively long periods — RS Puppis, for example, varies in brightness by almost a factor of five every 40 or so days.RS Puppis is unusual; this variable star is shrouded by thick, dark clouds of dust enabling a phenomenon known as a light echo to be shown with stunning clarity.These Hubble observations show the ethereal object embedded in its dusty environment, set against a dark sky filled with background galaxies.
+     https://esahubble.org/images/heic1323a/
+
+095  095 WFC3 visible image of the Carina Nebula.jpg
+     WFC3 visible image of the Carina Nebula
+     Composed of gas and dust, the pictured pillar resides in a tempestuous stellar nursery called the Carina Nebula, located 7500 light-years away in the southern constellation of Carina.Taken in visible light, the image shows the tip of the three-light-year-long pillar, bathed in the glow of light from hot, massive stars off the top of the image. Scorching radiation and fast winds (streams of charged particles) from these stars are sculpting the pillar and causing new stars to form within it. Streamers of gas and dust can be seen flowing off the top of the structure.Hubble's Wide Field Camera 3 observed …
+     https://esahubble.org/images/heic0910e/
+
+096  096 Abell 1703.jpg
+     Abell 1703
+     Located in the northern celestial hemisphere, Abell 1703 is composed of over one hundred different galaxies that act as a powerful cosmic telescope, or gravitational lens. The gravitational lens produced by the massive galaxy cluster in the foreground (the yellow mostly elliptical galaxies scattered across the image) bends the light rays in a way that can stretch the images and so amplify the brightness of the light rays from more distant galaxies. In the process it distorts their shapes and produces multiple banana-shaped images of the original galaxies. The result is the stunning image seen here - a view deeper …
+     https://esahubble.org/images/heic0814b/
+
+097  097 A Waterfall of Stars.jpg
+     A Waterfall of Stars
+     The galaxy UGCA 193, seen here by the NASA/ESA Hubble Space Telescope, is a galaxy in the constellation of Sextans (The Sextant). Looking rather like a waterfall, UGCA 193 appears to host many young stars, especially in its lower portion, creating a striking blue haze and the sense that the stars are falling from “above”.The blue colour of UGCA 193 indicates the stars that we see are hot — some with temperatures exceeding 6 times that of our Sun. We know that cooler stars appear to our eyes more red, and hotter stars appear more blue. As the mass and …
+     https://esahubble.org/images/potw2044a/
+
+098  098 Open Arms.jpg
+     Open Arms
+     The spiral galaxy NGC 2008 sits centre stage, its ghostly spiral arms spreading out towards us, in this image captured by the NASA/ESA Hubble Space Telescope. This galaxy is located about 425 million light-years from Earth in the constellation of Pictor (The Painter’s Easel). Discovered in 1834 by astronomer John Herschel, NGC 2008 is categorised as a type Sc galaxy in the Hubble sequence, a system used to describe and classify the various morphologies of galaxies. The “S” indicates that NGC 2008 is a spiral, while the “c” means it has a relatively small central bulge and more open spiral …
+     https://esahubble.org/images/potw2006a/
+
+099  099 A Spiral in Profile.jpg
+     A Spiral in Profile
+     The NASA/ESA Hubble Space Telescope sees galaxies of all shapes, sizes, brightnesses, and orientations in the cosmos. Sometimes, the telescope gazes at a galaxy oriented sideways — as shown here. The spiral galaxy featured in this Picture of the Week is called NGC 3717, and it is located about 60 million light-years away in the constellation of Hydra (The Sea Serpent). Seeing a spiral almost in profile, as Hubble has here, can provide a vivid sense of its three-dimensional shape. Through most of their expanse, spiral galaxies are shaped like a thin pancake. At their cores, though, they have bright, …
+     https://esahubble.org/images/potw1940a/
+
+100  100 Spiral, elliptical, irregular.jpg
+     Spiral, elliptical, irregular
+     This image shows an irregular galaxy named IC 10, a member of the Local Group — a collectiongrouping of over 50 galaxies inwithin our cosmic neighbourhood that includes the Milky Way.IC 10 is a remarkable object. It is the closest-known starburst galaxy to us, meaning that it is undergoing a furious bout of star formation fueled by ample supplies of cool hydrogen gas. This gas condenses into vast molecular clouds, which then form into dense knots where pressures and temperatures reach a point sufficient to ignite nuclear fusion, thus giving rise to new generations of stars. As an irregular galaxy, …
+     https://esahubble.org/images/potw1924a/
+
