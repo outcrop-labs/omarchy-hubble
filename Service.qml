@@ -68,11 +68,13 @@ Item {
   function screenFriendlyName(scr) {
     if (!scr) return "Display"
     var name = String(scr.name || "Display")
-    var w = Math.round((scr.width || 0) * (scr.devicePixelRatio || 1))
-    var h = Math.round((scr.height || 0) * (scr.devicePixelRatio || 1))
-    if (w >= 3800) return "4K · " + name
-    if (w >= 3000 && h <= 1600) return "Ultrawide · " + name
-    if (name.indexOf("HDMI") === 0) return "HDMI · " + name
+    var dpr = Number(scr.devicePixelRatio || 1)
+    var w = Math.round(Number(scr.width || 0) * dpr)
+    var h = Math.round(Number(scr.height || 0) * dpr)
+    if (w > 0 && h > 0) {
+      var orient = h > w ? " · Portrait" : ""
+      return name + " · " + w + "×" + h + orient
+    }
     return name
   }
 
@@ -84,9 +86,39 @@ Item {
       var ax = (a && a.x !== undefined) ? a.x : 0
       var bx = (b && b.x !== undefined) ? b.x : 0
       if (ax !== bx) return ax - bx
-      return String(a.name || "").localeCompare(String(b.name || ""))
+      var ay = (a && a.y !== undefined) ? a.y : 0
+      var by = (b && b.y !== undefined) ? b.y : 0
+      if (ay !== by) return ay - by
+      return String((a && a.name) || "").localeCompare(String((b && b.name) || ""))
     })
     return list
+  }
+
+  function pruneDisconnectedMonitors() {
+    var screens = orderedScreens()
+    var connected = ({})
+    for (var i = 0; i < screens.length; i++) {
+      var sname = String(screens[i].name || ("display-" + i))
+      connected[sname] = true
+    }
+    var changed = false
+    var nextMap = ({})
+    var now = Date.now()
+    for (var key in activeByMonitor) {
+      if (connected[key]) {
+        nextMap[key] = activeByMonitor[key]
+      } else {
+        var prev = activeByMonitor[key]
+        if (prev && prev.path) lastShownAt[prev.path] = now
+        changed = true
+      }
+    }
+    if (changed) {
+      activeByMonitor = nextMap
+      if (screens.length > 0) nextRotateCursor = nextRotateCursor % screens.length
+      else nextRotateCursor = 0
+      scheduleSaveState()
+    }
   }
 
   function rebuildMonitorCards() {
@@ -137,6 +169,7 @@ Item {
   //    image that isn't currently displayed on another monitor.
   function pickNextFor(screenName) {
     if (!catalog || catalog.length === 0) return null
+    pruneDisconnectedMonitors()
     var now = Date.now()
     pruneOldHistory(now)
 
@@ -299,16 +332,18 @@ Item {
   Connections {
     target: Quickshell
     function onScreensChanged() {
+      root.pruneDisconnectedMonitors()
       root.rebuildMonitorCards()
       if (root.enabled && root.catalogCount > 0) root.ensureAllMonitorsAssigned(false)
     }
   }
 
-  // Staggered per-monitor rotation timer
+  // Staggered per-monitor rotation timer (scales cleanly from 1 to N monitors)
   Timer {
     id: rotateTimer
     readonly property int screenCount: Math.max(1, Quickshell.screens.length)
-    interval: Math.max(15000, Math.round((root.intervalSec * 1000) / screenCount))
+    readonly property int minStepMs: Math.max(5000, root.crossfadeMs + 1500)
+    interval: Math.max(minStepMs, Math.round((root.intervalSec * 1000) / screenCount))
     repeat: true
     running: root.enabled && root.catalogCount > 0 && Quickshell.screens.length > 0
     onTriggered: {
@@ -316,6 +351,7 @@ Item {
       if (root.tickCounter % Math.max(3, screenCount * 2) === 0) {
         root.refreshCatalog(false)
       }
+      root.pruneDisconnectedMonitors()
       var screens = root.orderedScreens()
       if (screens.length === 0) return
       var idx = root.nextRotateCursor % screens.length
@@ -402,7 +438,8 @@ Item {
       readonly property string targetPath: (root.enabled && activeItem && activeItem.path) ? String(activeItem.path) : ""
       readonly property int decodeW: Math.max(640, Math.round((modelData ? modelData.width : 1920) * (modelData ? modelData.devicePixelRatio : 1)))
       readonly property int decodeH: Math.max(360, Math.round((modelData ? modelData.height : 1080) * (modelData ? modelData.devicePixelRatio : 1)))
-      readonly property int decodeEdge: Math.max(decodeW, decodeH)
+      // Cap at 4096px so 5K/6K+ HiDPI displays stay crisp without excessive GPU texture RAM
+      readonly property int decodeEdge: Math.min(4096, Math.max(decodeW, decodeH))
 
       screen: modelData
       visible: root.enabled || bgRoot.opacity > 0.001

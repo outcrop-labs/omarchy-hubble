@@ -5,7 +5,10 @@
     "other": "36-year-old orbital mirror · %1 photos in orbit"
   },
   "subtitle.empty": "No wallpapers found in wallpaper folder",
-  "tooltip.on": "Hubble Wallpapers: Active across %1 displays · Click for deep-space info",
+  "tooltip.on": {
+    "one": "Hubble Wallpapers: Active on %1 display · Click for deep-space info",
+    "other": "Hubble Wallpapers: Active across %1 displays · Click for deep-space info"
+  },
   "tooltip.off": "Hubble Wallpapers: Off · Click to engage orbital mirror",
   "section.controls": "ORBITAL CONTROLS",
   "section.monitors": "NOW ORBITING",
@@ -13,7 +16,10 @@
   "label.framing": "Framing",
   "framing.fit": "Fit",
   "framing.crop": "Fill",
-  "action.shuffle": "Shuffle All",
+  "action.shuffle": {
+    "one": "Next Photo",
+    "other": "Shuffle All"
+  },
   "action.next": "Next",
   "action.learnMore": "Learn more on ESA/Hubble ↗",
   "status.off": "Hubble wallpaper overlay is paused — showing your Omarchy theme background.",

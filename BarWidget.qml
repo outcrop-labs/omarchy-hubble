@@ -19,16 +19,16 @@ Panel {
   property string previewFitMode: "crop"
   property var previewCards: [
     {
-      screenName: "DP-5",
-      label: "4K · DP-5",
+      screenName: "DP-1",
+      label: "DP-1 · 3840×2160",
       title: "Hubble mosaic of the majestic Sombrero Galaxy",
       description: "One of the most famous spiral galaxies in the night sky, seen nearly edge-on with a luminous central bulge and crisp dark dust lane.",
       url: "https://esahubble.org/images/opo0328a/",
       collection: "ESA/Hubble Top 100"
     },
     {
-      screenName: "DP-4",
-      label: "Ultrawide · DP-4",
+      screenName: "DP-2",
+      label: "DP-2 · 3440×1440",
       title: "Star birth in the extreme",
       description: "A 50-light-year-wide panoramic view of the tumultuous Carina Nebula sculpted by ferocious stellar winds and ultraviolet radiation.",
       url: "https://esahubble.org/images/heic0707a/",
@@ -89,13 +89,17 @@ Panel {
 
   function currentTooltip() {
     if (isEnabled) {
-      return strings.t("tooltip.on").arg(Commons.I18n.formatNumber(cards.length))
+      var n = Math.max(1, cards.length)
+      return strings.tn("tooltip.on", n).arg(Commons.I18n.formatNumber(n))
     }
     return strings.t("tooltip.off")
   }
 
   onOpenedChanged: {
-    if (opened && svc) svc.refreshCatalog(false)
+    if (opened && svc) {
+      svc.rebuildMonitorCards()
+      svc.refreshCatalog(false)
+    }
   }
 
   component PillButton: Rectangle {
@@ -283,7 +287,7 @@ Panel {
           Item { Layout.fillWidth: true }
 
           PillButton {
-            label: "\u{F049F}  " + strings.t("action.shuffle")
+            label: "\u{F049F}  " + strings.tn("action.shuffle", Math.max(1, root.cards.length))
             selected: false
             onClicked: root.shuffleAll()
           }
@@ -313,97 +317,115 @@ Panel {
           font.pixelSize: Style.font.body
         }
 
-        Repeater {
-          model: root.isEnabled ? root.cards : []
+        // Scrollable card container so 1..3 monitors fit naturally and 4+ monitors never overflow the screen
+        Flickable {
+          visible: root.isEnabled && root.cards.length > 0
+          Layout.fillWidth: true
+          Layout.preferredHeight: Math.min(cardsCol.implicitHeight, Style.space(480))
+          contentWidth: width
+          contentHeight: cardsCol.implicitHeight
+          clip: true
+          interactive: contentHeight > height
+          boundsBehavior: Flickable.StopAtBounds
 
-          delegate: Rectangle {
-            id: monCard
-            required property var modelData
-            Layout.fillWidth: true
-            implicitHeight: cardCol.implicitHeight + Style.space(16)
-            radius: Style.cornerRadius
-            color: Qt.alpha(Commons.Color.popups.text, 0.05)
-            border.width: 1
-            border.color: Qt.alpha(Commons.Color.popups.text, 0.09)
+          ColumnLayout {
+            id: cardsCol
+            width: parent.width
+            spacing: Style.space(8)
 
-            ColumnLayout {
-              id: cardCol
-              anchors {
-                left: parent.left
-                right: parent.right
-                top: parent.top
-                margins: Style.space(8)
-              }
-              spacing: Style.space(4)
+            Repeater {
+              model: root.isEnabled ? root.cards : []
 
-              RowLayout {
+              delegate: Rectangle {
+                id: monCard
+                required property var modelData
                 Layout.fillWidth: true
-                spacing: Style.space(6)
+                implicitHeight: cardCol.implicitHeight + Style.space(16)
+                radius: Style.cornerRadius
+                color: Qt.alpha(Commons.Color.popups.text, 0.05)
+                border.width: 1
+                border.color: Qt.alpha(Commons.Color.popups.text, 0.09)
 
-                Text {
-                  textFormat: Text.PlainText
-                  text: "\u{F0379}  " + String(monCard.modelData.label || "")
-                  color: Commons.Color.accent
-                  font.family: Style.font.family
-                  font.pixelSize: Style.font.caption
-                  font.bold: true
-                }
+                ColumnLayout {
+                  id: cardCol
+                  anchors {
+                    left: parent.left
+                    right: parent.right
+                    top: parent.top
+                    margins: Style.space(8)
+                  }
+                  spacing: Style.space(4)
 
-                Item { Layout.fillWidth: true }
+                  RowLayout {
+                    Layout.fillWidth: true
+                    spacing: Style.space(6)
 
-                PillButton {
-                  label: strings.t("action.next") + " \u{F04AD}"
-                  onClicked: root.nextOnMonitor(monCard.modelData.screenName)
-                }
-              }
+                    Text {
+                      Layout.fillWidth: true
+                      elide: Text.ElideRight
+                      textFormat: Text.PlainText
+                      text: "\u{F0379}  " + String(monCard.modelData.label || "")
+                      color: Commons.Color.accent
+                      font.family: Style.font.family
+                      font.pixelSize: Style.font.caption
+                      font.bold: true
+                    }
 
-              Text {
-                Layout.fillWidth: true
-                wrapMode: Text.WordWrap
-                textFormat: Text.PlainText
-                text: monCard.modelData.title ? String(monCard.modelData.title) : strings.t("status.loading")
-                color: Commons.Color.popups.text
-                font.family: Style.font.family
-                font.pixelSize: Style.font.body
-                font.bold: true
-              }
+                    PillButton {
+                      label: strings.t("action.next") + " \u{F04AD}"
+                      onClicked: root.nextOnMonitor(monCard.modelData.screenName)
+                    }
+                  }
 
-              Text {
-                visible: Boolean(monCard.modelData.description)
-                Layout.fillWidth: true
-                wrapMode: Text.WordWrap
-                maximumLineCount: 3
-                elide: Text.ElideRight
-                textFormat: Text.PlainText
-                text: String(monCard.modelData.description || "")
-                color: Commons.Color.popups.text
-                opacity: 0.72
-                font.family: Style.font.family
-                font.pixelSize: Style.font.caption
-              }
+                  Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    textFormat: Text.PlainText
+                    text: monCard.modelData.title ? String(monCard.modelData.title) : strings.t("status.loading")
+                    color: Commons.Color.popups.text
+                    font.family: Style.font.family
+                    font.pixelSize: Style.font.body
+                    font.bold: true
+                  }
 
-              Item {
-                visible: Boolean(monCard.modelData.url)
-                Layout.fillWidth: true
-                implicitHeight: linkText.implicitHeight + Style.space(4)
+                  Text {
+                    visible: Boolean(monCard.modelData.description)
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    maximumLineCount: 3
+                    elide: Text.ElideRight
+                    textFormat: Text.PlainText
+                    text: String(monCard.modelData.description || "")
+                    color: Commons.Color.popups.text
+                    opacity: 0.72
+                    font.family: Style.font.family
+                    font.pixelSize: Style.font.caption
+                  }
 
-                Text {
-                  id: linkText
-                  anchors.verticalCenter: parent.verticalCenter
-                  textFormat: Text.PlainText
-                  text: strings.t("action.learnMore")
-                  color: Commons.Color.accent
-                  font.family: Style.font.family
-                  font.pixelSize: Style.font.caption
-                  font.underline: linkMouse.containsMouse
-                }
+                  Item {
+                    visible: Boolean(monCard.modelData.url)
+                    Layout.fillWidth: true
+                    implicitHeight: linkText.implicitHeight + Style.space(4)
 
-                MouseArea {
-                  id: linkMouse
-                  anchors.fill: parent
-                  hoverEnabled: true
-                  cursorShape: Qt.PointingHandCursor
-                  onClicked: root.openLearnMore(monCard.modelData.url)
+                    Text {
+                      id: linkText
+                      anchors.verticalCenter: parent.verticalCenter
+                      textFormat: Text.PlainText
+                      text: strings.t("action.learnMore")
+                      color: Commons.Color.accent
+                      font.family: Style.font.family
+                      font.pixelSize: Style.font.caption
+                      font.underline: linkMouse.containsMouse
+                    }
+
+                    MouseArea {
+                      id: linkMouse
+                      anchors.fill: parent
+                      hoverEnabled: true
+                      cursorShape: Qt.PointingHandCursor
+                      onClicked: root.openLearnMore(monCard.modelData.url)
+                    }
+                  }
                 }
               }
             }
