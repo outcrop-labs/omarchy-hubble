@@ -1,0 +1,202 @@
+{
+  "id": "hubble-wallpaper-denoise-upscale",
+  "revision": 2,
+  "last_node_id": 9,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [40, 20],
+      "size": [740, 340],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Hubble Space Telescope Batch Wallpaper Pipeline (Streaming, OOM-safe)\n\nHow it works:\n1. Batch Folder Image Paths streams images ONE AT A TIME (mixed sizes supported, constant VRAM/RAM).\n   • Set max_images = 0 for all images, or e.g. 5 for a quick test.\n   • Toggle include_subfolders = true to process nested collections (e.g. Notable/).\n   • skip_existing_in automatically skips already-rendered wallpapers so you can stop & resume anytime.\n   • Use name_filter (comma-separated, e.g. \"001, 004, 043\") to target specific photos.\n2. Load Image (Safe) unlocks PIL's 178MP limit (so 423MP mosaics open cleanly) and caps giant frames to 4096px long-edge before GPU processing.\n3. SCUNet PSNR denoises JPEG noise at 0.75 strength to preserve faint background stars.\n4. Smart Upscale (RealESRGAN x2plus) SKIPS images already >= 4K (preserving genuine Hubble optics) and auto-runs 1–2 passes (up to 4x) on smaller classics.\n5. ImageResizeKJv2 frames cleanly with GPU lanczos_antiring (zero star halos). Change keep_proportion to \"crop\" for edge-to-edge 16:9, \"pad\" for black-bordered 3840x2160, or \"resize\" to preserve original aspect inside 4K.\n6. Save Image preserves every Hubble title under output/wallpaper/."
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 2,
+      "type": "BatchFolderImagePaths",
+      "pos": [40, 400],
+      "size": [380, 260],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "image_path", "type": "STRING", "links": [1], "slot_index": 0},
+        {"name": "filename_stem", "type": "STRING", "links": [2], "slot_index": 1},
+        {"name": "total_count", "type": "INT", "links": null, "slot_index": 2}
+      ],
+      "properties": {"Node name for S&R": "BatchFolderImagePaths"},
+      "widgets_values": [
+        "~/Pictures/Hubble",
+        0,
+        0,
+        false,
+        "output/wallpaper",
+        "png",
+        ""
+      ],
+      "title": "1. Batch Folder (Hubble)"
+    },
+    {
+      "id": 3,
+      "type": "LoadImageSafe",
+      "pos": [460, 400],
+      "size": [300, 130],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {"name": "image_path", "type": "STRING", "link": 1}
+      ],
+      "outputs": [
+        {"name": "image", "type": "IMAGE", "links": [3], "slot_index": 0},
+        {"name": "orig_width", "type": "INT", "links": null, "slot_index": 1},
+        {"name": "orig_height", "type": "INT", "links": null, "slot_index": 2}
+      ],
+      "properties": {"Node name for S&R": "LoadImageSafe"},
+      "widgets_values": [4096],
+      "title": "2. Load Image (Safe 4K Cap)"
+    },
+    {
+      "id": 4,
+      "type": "UpscaleModelLoader",
+      "pos": [820, 400],
+      "size": [340, 60],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "UPSCALE_MODEL", "type": "UPSCALE_MODEL", "links": [4], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "UpscaleModelLoader", "cnr_id": "comfy-core"},
+      "widgets_values": ["scunet_color_real_psnr.pth"],
+      "title": "Denoise model (SCUNet PSNR)"
+    },
+    {
+      "id": 5,
+      "type": "SmartUpscaleWithModel",
+      "pos": [820, 500],
+      "size": [340, 220],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {"name": "upscale_model", "type": "UPSCALE_MODEL", "link": 4},
+        {"name": "image", "type": "IMAGE", "link": 3}
+      ],
+      "outputs": [
+        {"name": "image", "type": "IMAGE", "links": [5], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "SmartUpscaleWithModel"},
+      "widgets_values": [3840, 2160, "fit", 1, 0.75, 512],
+      "title": "3. Denoise (1x, star-safe blend)"
+    },
+    {
+      "id": 6,
+      "type": "UpscaleModelLoader",
+      "pos": [1220, 400],
+      "size": [340, 60],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "UPSCALE_MODEL", "type": "UPSCALE_MODEL", "links": [6], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "UpscaleModelLoader", "cnr_id": "comfy-core"},
+      "widgets_values": ["RealESRGAN_x2plus.pth"],
+      "title": "Upscale model (RealESRGAN 2x)"
+    },
+    {
+      "id": 7,
+      "type": "SmartUpscaleWithModel",
+      "pos": [1220, 500],
+      "size": [340, 220],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {"name": "upscale_model", "type": "UPSCALE_MODEL", "link": 6},
+        {"name": "image", "type": "IMAGE", "link": 5}
+      ],
+      "outputs": [
+        {"name": "image", "type": "IMAGE", "links": [7], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "SmartUpscaleWithModel"},
+      "widgets_values": [3840, 2160, "fit", 2, 0.9, 512],
+      "title": "4. Conditional Upscale (Skip if >= 4K)"
+    },
+    {
+      "id": 8,
+      "type": "ImageResizeKJv2",
+      "pos": [1620, 400],
+      "size": [320, 260],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 7},
+        {"name": "mask", "type": "MASK", "link": null}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0},
+        {"name": "width", "type": "INT", "links": null, "slot_index": 1},
+        {"name": "height", "type": "INT", "links": null, "slot_index": 2},
+        {"name": "mask", "type": "MASK", "links": null, "slot_index": 3}
+      ],
+      "properties": {"Node name for S&R": "ImageResizeKJv2"},
+      "widgets_values": [3840, 2160, "lanczos_antiring", "resize", "0, 0, 0", "center", 2, "gpu"],
+      "title": "5. Frame for 4K Wallpaper"
+    },
+    {
+      "id": 9,
+      "type": "SaveImagePreserveName",
+      "pos": [2000, 400],
+      "size": [360, 240],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 8},
+        {"name": "filename_stem", "type": "STRING", "link": 2}
+      ],
+      "outputs": [],
+      "properties": {"Node name for S&R": "SaveImagePreserveName"},
+      "widgets_values": ["output/wallpaper", "png", 95, true, true],
+      "title": "6. Save Wallpaper (Keep Name)"
+    }
+  ],
+  "links": [
+    [1, 2, 0, 3, 0, "STRING"],
+    [2, 2, 1, 9, 1, "STRING"],
+    [3, 3, 0, 5, 1, "IMAGE"],
+    [4, 4, 0, 5, 0, "UPSCALE_MODEL"],
+    [5, 5, 0, 7, 1, "IMAGE"],
+    [6, 6, 0, 7, 0, "UPSCALE_MODEL"],
+    [7, 7, 0, 8, 0, "IMAGE"],
+    [8, 8, 0, 9, 0, "IMAGE"]
+  ],
+  "groups": [
+    {"title": "1. Batch Input (Streaming)", "bounding": [20, 360, 760, 340], "color": "#3f789e", "font_size": 20, "locked": false},
+    {"title": "2. Star-Safe Denoise", "bounding": [800, 360, 380, 380], "color": "#4f6d8a", "font_size": 20, "locked": false},
+    {"title": "3. Conditional Upscale", "bounding": [1200, 360, 380, 380], "color": "#8a5a2b", "font_size": 20, "locked": false},
+    {"title": "4. Frame & Save", "bounding": [1600, 360, 780, 340], "color": "#2f6b4f", "font_size": 20, "locked": false}
+  ],
+  "config": {},
+  "extra": {
+    "workflowName": "Hubble Wallpaper Denoise Upscale",
+    "notes": "Streaming batch workflow: loads Hubble images one by one (OOM-safe for 400MP+ mosaics), denoises with SCUNet PSNR, conditionally upscales smaller photos with RealESRGAN x2plus, frames to 4K with GPU lanczos_antiring, and saves preserving original Hubble titles."
+  },
+  "version": 0.4
+}

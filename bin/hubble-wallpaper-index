@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""
+hubble-wallpaper-index — Scans a Hubble wallpaper directory and enriches each image
+with its official NASA/ESA title, science description, and esahubble.org URL parsed
+from CREDITS.txt and Notable/CREDITS.txt.
+
+Outputs a single JSON object to stdout for the outcrop.hubble Omarchy shell plugin.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+ENTRY_RE = re.compile(r"^(\d{3})\s{2,}(.+)$")
+URL_RE = re.compile(r"^https://esahubble\.org/[^\s]+$")
+
+
+def _has_images(path: Path) -> bool:
+    if not path.is_dir():
+        return False
+    for p in path.rglob("*"):
+        if p.is_file() and not p.name.startswith(".") and p.suffix.lower() in IMAGE_EXTS:
+            return True
+    return False
+
+
+def resolve_wallpaper_dir(explicit: str) -> Path:
+    if explicit:
+        return Path(os.path.expanduser(explicit))
+    env_dir = os.environ.get("HUBBLE_WALLPAPER_DIR", "").strip()
+    if env_dir:
+        return Path(os.path.expanduser(env_dir))
+
+    home = Path.home()
+    candidates = [
+        home / "ComfyUI" / "output" / "wallpaper",
+        Path("/mnt/storage/comfyui/output/wallpaper"),
+        home / "Pictures" / "Hubble-Wallpapers",
+        home / "Pictures" / "Hubble",
+    ]
+    for c in candidates:
+        if _has_images(c):
+            return c
+    return candidates[0]
+
+
+def resolve_credits_dir(explicit: str, wallpaper_dir: Path) -> Path:
+    if explicit:
+        return Path(os.path.expanduser(explicit))
+    env_dir = os.environ.get("HUBBLE_SOURCE_DIR", "").strip()
+    if env_dir:
+        return Path(os.path.expanduser(env_dir))
+
+    home = Path.home()
+    candidates = [
+        wallpaper_dir,
+        home / "Pictures" / "Hubble",
+        home / "Pictures" / "Hubble-Wallpapers",
+    ]
+    for c in candidates:
+        if (c / "CREDITS.txt").is_file() or (c / "Notable" / "CREDITS.txt").is_file():
+            return c
+    return home / "Pictures" / "Hubble"
+
+
+def parse_credits(credits_path: Path, subfolder: str = "") -> dict[str, dict]:
+    """Parse ESA/Hubble CREDITS.txt entries keyed by relative stem, bare stem, and number."""
+    entries: dict[str, dict] = {}
+    if not credits_path.is_file():
+        return entries
+
+    lines = credits_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    i = 0
+    n = len(lines)
+    while i < n:
+        m = ENTRY_RE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+
+        num = m.group(1)
+        filename = m.group(2).strip()
+        stem = Path(filename).stem
+        block: list[str] = []
+        i += 1
+        while i < n and lines[i].strip() != "" and not ENTRY_RE.match(lines[i]):
+            block.append(lines[i].strip())
+            i += 1
+
+        title = stem
+        desc_parts: list[str] = []
+        url = ""
+        for idx, line in enumerate(block):
+            if URL_RE.match(line):
+                url = line
+            elif idx == 0:
+                title = line
+            else:
+                desc_parts.append(line)
+
+        description = " ".join(desc_parts).strip()
+        if not description:
+            description = "Official NASA/ESA Hubble Space Telescope archive image."
+        if len(description) > 360:
+            description = description[:357].rstrip(" ,.;") + "…"
+
+        meta = {
+            "number": num,
+            "title": title[:140],
+            "description": description,
+            "url": url if URL_RE.match(url) else "",
+            "collection": "Notable" if subfolder else "ESA/Hubble Top 100",
+        }
+        rel_key = f"{subfolder}/{stem}" if subfolder else stem
+        entries[rel_key] = meta
+        entries.setdefault(stem, meta)
+        entries.setdefault(f"{subfolder}#{num}" if subfolder else f"#{num}", meta)
+
+    return entries
+
+
+def build_index(wallpaper_dir: Path, credits_dir: Path) -> dict:
+    credits: dict[str, dict] = {}
+    credits.update(parse_credits(credits_dir / "CREDITS.txt", ""))
+    credits.update(parse_credits(credits_dir / "Notable" / "CREDITS.txt", "Notable"))
+
+    items: list[dict] = []
+    if wallpaper_dir.is_dir():
+        files = sorted(
+            p for p in wallpaper_dir.rglob("*")
+            if p.is_file()
+            and not p.name.startswith(".")
+            and p.suffix.lower() in IMAGE_EXTS
+        )
+        for p in files:
+            rel = p.relative_to(wallpaper_dir)
+            rel_stem = rel.with_suffix("").as_posix()
+            stem = p.stem
+            sub = "" if str(rel.parent) == "." else rel.parent.as_posix()
+            num_match = re.match(r"^(\d{3})\b", stem)
+            num_key = (
+                f"{sub}#{num_match.group(1)}"
+                if (sub and num_match)
+                else (f"#{num_match.group(1)}" if num_match else "")
+            )
+
+            meta = (
+                credits.get(rel_stem)
+                or credits.get(stem)
+                or (credits.get(num_key) if num_key else None)
+                or {
+                    "number": num_match.group(1) if num_match else "",
+                    "title": re.sub(r"^\d{3}\s+", "", stem)[:140],
+                    "description": "NASA/ESA Hubble Space Telescope archive image.",
+                    "url": "https://esahubble.org/images/archive/top100/",
+                    "collection": "Notable" if sub else "Hubble",
+                }
+            )
+            items.append({
+                "path": str(p),
+                "relStem": rel_stem,
+                "title": meta["title"],
+                "description": meta["description"],
+                "url": meta["url"],
+                "collection": meta["collection"],
+            })
+
+    return {
+        "wallpaperDir": str(wallpaper_dir),
+        "creditsDir": str(credits_dir),
+        "count": len(items),
+        "items": items,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Index Hubble wallpapers with ESA/Hubble credits metadata.")
+    parser.add_argument("--wallpaper-dir", default="", help="Directory containing rendered wallpapers")
+    parser.add_argument("--credits-dir", default="", help="Directory containing CREDITS.txt (and optional Notable/CREDITS.txt)")
+    args = parser.parse_args()
+
+    wp_dir = resolve_wallpaper_dir(args.wallpaper_dir)
+    cr_dir = resolve_credits_dir(args.credits_dir, wp_dir)
+    json.dump(build_index(wp_dir, cr_dir), sys.stdout, ensure_ascii=False)
+    sys.stdout.write("\n")
+
+
+if __name__ == "__main__":
+    main()

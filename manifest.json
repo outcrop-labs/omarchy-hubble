@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "outcrop.hubble",
+  "name": "Hubble Wallpapers",
+  "version": "1.0.0",
+  "author": "Outcrop Labs",
+  "homepage": "https://github.com/outcrop-labs/omarchy-hubble",
+  "license": "MIT",
+  "description": "Per-monitor Hubble Space Telescope wallpaper rotator with slow crossfade, 10-minute cooldown, and ESA/Hubble deep-space info cards",
+  "kinds": ["service", "bar-widget"],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Hubble Wallpapers",
+    "description": "Toggle per-monitor Hubble wallpapers and inspect active deep-space images",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "wallpaperDir": "",
+      "creditsDir": "",
+      "crossfadeMs": 3200,
+      "cooldownMinutes": 10
+    },
+    "schema": [
+      {
+        "key": "wallpaperDir",
+        "type": "string",
+        "label": "Wallpaper folder (blank = auto-detect)",
+        "defaultValue": ""
+      },
+      {
+        "key": "creditsDir",
+        "type": "string",
+        "label": "ESA/Hubble CREDITS.txt folder (blank = auto-detect)",
+        "defaultValue": ""
+      },
+      {
+        "key": "crossfadeMs",
+        "type": "integer",
+        "label": "Crossfade duration (ms)",
+        "min": 200,
+        "max": 10000,
+        "defaultValue": 3200
+      },
+      {
+        "key": "cooldownMinutes",
+        "type": "integer",
+        "label": "Cross-monitor cooldown (minutes)",
+        "min": 0,
+        "max": 120,
+        "defaultValue": 10
+      }
+    ]
+  }
+}

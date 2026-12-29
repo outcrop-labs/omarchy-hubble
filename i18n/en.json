@@ -1,0 +1,22 @@
+{
+  "title": "Hubble Wallpapers",
+  "subtitle": {
+    "one": "36-year-old orbital mirror · %1 photo in orbit",
+    "other": "36-year-old orbital mirror · %1 photos in orbit"
+  },
+  "subtitle.empty": "No wallpapers found in wallpaper folder",
+  "tooltip.on": "Hubble Wallpapers: Active across %1 displays · Click for deep-space info",
+  "tooltip.off": "Hubble Wallpapers: Off · Click to engage orbital mirror",
+  "section.controls": "ORBITAL CONTROLS",
+  "section.monitors": "NOW ORBITING",
+  "label.cadence": "Rotate every",
+  "label.framing": "Framing",
+  "framing.fit": "Fit",
+  "framing.crop": "Fill",
+  "action.shuffle": "Shuffle All",
+  "action.next": "Next",
+  "action.learnMore": "Learn more on ESA/Hubble ↗",
+  "status.off": "Hubble wallpaper overlay is paused — showing your Omarchy theme background.",
+  "status.loading": "Acquiring guide stars…",
+  "footer.cooldown": "%1m cross-monitor cooldown · Auto-syncs new wallpapers"
+}
