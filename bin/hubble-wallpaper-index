@@ -32,6 +32,9 @@ MAX_PROBE_ENTRIES = 500             # Total dirents inspected during auto-detect
 MAX_ITEMS = 2000                    # Max image records returned
 MAX_CREDITS_BYTES = 1024 * 1024     # 1 MiB max per CREDITS.txt
 MAX_OUTPUT_BYTES = 1024 * 1024      # 1 MiB max serialized JSON stdout
+MAX_PATH_CHARS = 1024               # Skip entries with longer filesystem paths instead of truncating
+MAX_STEM_CHARS = 512                # Skip entries with longer relative stems instead of truncating
+MAX_URL_CHARS = 512                 # Reject overly long URLs instead of truncating
 
 
 def _bounded_walk(root: Path, deadline: float, max_entries: int):
@@ -217,7 +220,7 @@ def parse_credits(credits_path: Path, subfolder: str, deadline: float) -> dict[s
             "number": num,
             "title": title[:140],
             "description": description,
-            "url": (url[:512] if URL_RE.match(url) else ""),
+            "url": (url if (URL_RE.match(url) and len(url) <= MAX_URL_CHARS) else ""),
             "collection": ("Notable" if subfolder else "ESA/Hubble Top 100")[:64],
         }
         rel_key = f"{subfolder}/{stem}" if subfolder else stem
@@ -235,8 +238,12 @@ def _scan_dir(base_dir: Path, credits: dict[str, dict], out_by_stem: dict[str, d
         if len(out_by_stem) >= MAX_ITEMS:
             truncated = True
             break
+        path_str = str(p)
         rel = p.relative_to(base_dir)
         rel_stem = rel.with_suffix("").as_posix()
+        if len(path_str) > MAX_PATH_CHARS or len(rel_stem) > MAX_STEM_CHARS:
+            truncated = True
+            continue
         stem = p.stem
         sub = "" if str(rel.parent) == "." else rel.parent.as_posix()
         num_match = re.match(r"^(\d{3,4})\b", stem)
@@ -258,12 +265,13 @@ def _scan_dir(base_dir: Path, credits: dict[str, dict], out_by_stem: dict[str, d
                 "collection": "Notable" if sub else "Hubble",
             }
         )
+        meta_url = meta["url"]
         out_by_stem[rel_stem] = {
-            "path": str(p)[:1024],
-            "relStem": rel_stem[:512],
+            "path": path_str,
+            "relStem": rel_stem,
             "title": meta["title"][:140],
             "description": meta["description"][:360],
-            "url": meta["url"][:512],
+            "url": meta_url if (URL_RE.match(meta_url) and len(meta_url) <= MAX_URL_CHARS) else "",
             "collection": meta["collection"][:64],
         }
     if time.monotonic() >= deadline:
