@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "outcrop.hubble",
-  "name": "Hubble Wallpapers",
-  "version": "1.0.0",
+  "name": "Hubble",
+  "version": "1.0.1",
   "author": "Outcrop Labs",
   "homepage": "https://github.com/outcrop-labs/omarchy-hubble",
   "license": "MIT",
@@ -13,7 +13,7 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Hubble Wallpapers",
+    "displayName": "Hubble",
     "description": "Toggle per-monitor Hubble wallpapers and inspect active deep-space images",
     "category": "Tools",
     "allowMultiple": false,
