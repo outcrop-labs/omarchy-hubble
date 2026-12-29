@@ -14,6 +14,15 @@ Item {
   readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (homeDir + "/.local/state")) + "/omarchy"
   readonly property string statePath: stateDir + "/hubble-wallpapers.json"
   readonly property string indexerBin: localPath(Qt.resolvedUrl("bin/hubble-wallpaper-index"))
+  readonly property string stateIoBin: localPath(Qt.resolvedUrl("bin/hubble-state-io"))
+
+  // Hard bounds to protect omarchy-shell memory and responsiveness
+  readonly property int maxStateBytes: 262144       // 256 KiB
+  readonly property int maxIndexBytes: 1048576      // 1 MiB
+  readonly property int maxCatalogItems: 2000
+  readonly property int maxHistoryEntries: 512
+  readonly property int scanTimeoutMs: 8000         // 8s watchdog against stalled mounts
+  readonly property int stateIoTimeoutMs: 5000      // 5s watchdog for state read/write
 
   // User-configurable settings (synced from BarWidget shell.json settings & persisted state)
   property string configuredWallpaperDir: ""
@@ -154,11 +163,18 @@ Item {
   }
 
   function pruneOldHistory(now) {
-    var keep = ({})
     var cutoff = now - Math.max(cooldownMs * 2, 1200000)
+    var kept = []
     for (var p in lastShownAt) {
-      if (lastShownAt[p] >= cutoff) keep[p] = lastShownAt[p]
+      var ts = Number(lastShownAt[p] || 0)
+      if (ts >= cutoff) kept.push({ path: p, ts: ts })
     }
+    if (kept.length > maxHistoryEntries) {
+      kept.sort(function(a, b) { return b.ts - a.ts })
+      kept = kept.slice(0, maxHistoryEntries)
+    }
+    var keep = ({})
+    for (var i = 0; i < kept.length; i++) keep[kept[i].path] = kept[i].ts
     lastShownAt = keep
   }
 
@@ -299,6 +315,7 @@ Item {
     }
     scanProc.command = cmd
     scanProc.running = true
+    scanTimeout.restart()
   }
 
   function scheduleSaveState() {
@@ -310,23 +327,23 @@ Item {
       saveDebounce.restart()
       return
     }
+    pruneOldHistory(Date.now())
     var payload = JSON.stringify({
       enabled: enabled,
       intervalSec: intervalSec,
       fitMode: fitMode,
       lastShownAt: lastShownAt
     })
-    saveProc.command = [
-      "python3", "-c",
-      "import os, sys, pathlib; p = pathlib.Path(sys.argv[1]); p.parent.mkdir(parents=True, exist_ok=True); tmp = p.with_suffix('.tmp'); tmp.write_text(sys.argv[2], encoding='utf-8'); os.replace(tmp, p)",
-      statePath,
-      payload
-    ]
+    if (payload.length > maxStateBytes) return
+    saveProc.command = ["python3", stateIoBin, "write", statePath, payload]
     saveProc.running = true
+    saveTimeout.restart()
   }
 
   Component.onCompleted: {
+    loadStateProc.command = ["python3", stateIoBin, "read", statePath]
     loadStateProc.running = true
+    loadStateTimeout.restart()
   }
 
   Connections {
@@ -368,21 +385,74 @@ Item {
     onTriggered: root.persistStateNow()
   }
 
+  Timer {
+    id: scanTimeout
+    interval: root.scanTimeoutMs
+    repeat: false
+    onTriggered: {
+      if (scanProc.running) {
+        console.warn("outcrop.hubble: wallpaper index timed out; terminating scan")
+        scanProc.running = false
+        root.pendingShuffleAfterScan = false
+      }
+    }
+  }
+
+  Timer {
+    id: loadStateTimeout
+    interval: root.stateIoTimeoutMs
+    repeat: false
+    onTriggered: {
+      if (loadStateProc.running) {
+        console.warn("outcrop.hubble: state read timed out; using defaults")
+        loadStateProc.running = false
+        if (!root.stateLoaded) {
+          root.stateLoaded = true
+          root.refreshCatalog(false)
+        }
+      }
+    }
+  }
+
+  Timer {
+    id: saveTimeout
+    interval: root.stateIoTimeoutMs
+    repeat: false
+    onTriggered: {
+      if (saveProc.running) {
+        console.warn("outcrop.hubble: state write timed out; terminating helper")
+        saveProc.running = false
+      }
+    }
+  }
+
   Process {
     id: loadStateProc
-    command: ["cat", root.statePath]
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
+        loadStateTimeout.stop()
         var raw = String(text || "").trim()
-        if (raw.length > 0 && raw.charAt(0) === "{") {
+        if (raw.length > 0 && raw.length <= root.maxStateBytes && raw.charAt(0) === "{") {
           try {
             var st = JSON.parse(raw)
             if (typeof st.enabled === "boolean") root.enabled = st.enabled
             if (typeof st.intervalSec === "number" && st.intervalSec >= 30 && st.intervalSec <= 3600)
               root.intervalSec = Math.round(st.intervalSec)
             if (st.fitMode === "fit" || st.fitMode === "crop") root.fitMode = st.fitMode
-            if (st.lastShownAt && typeof st.lastShownAt === "object") root.lastShownAt = st.lastShownAt
+            if (st.lastShownAt && typeof st.lastShownAt === "object") {
+              var cleanHist = ({})
+              var count = 0
+              for (var k in st.lastShownAt) {
+                if (count >= root.maxHistoryEntries) break
+                var ts = Number(st.lastShownAt[k])
+                if (isFinite(ts) && ts > 0) {
+                  cleanHist[String(k)] = ts
+                  count += 1
+                }
+              }
+              root.lastShownAt = cleanHist
+            }
           } catch (e) {}
         }
         root.stateLoaded = true
@@ -390,6 +460,7 @@ Item {
       }
     }
     onExited: function(code) {
+      loadStateTimeout.stop()
       if (!root.stateLoaded) {
         root.stateLoaded = true
         root.refreshCatalog(false)
@@ -402,14 +473,15 @@ Item {
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
+        scanTimeout.stop()
         var raw = String(text || "").trim()
         var doShuffle = root.pendingShuffleAfterScan
         root.pendingShuffleAfterScan = false
-        if (raw.length > 0 && raw.charAt(0) === "{") {
+        if (raw.length > 0 && raw.length <= root.maxIndexBytes && raw.charAt(0) === "{") {
           try {
             var parsed = JSON.parse(raw)
             if (Array.isArray(parsed.items)) {
-              root.catalog = parsed.items
+              root.catalog = parsed.items.slice(0, root.maxCatalogItems)
             }
           } catch (e) {}
         }
@@ -420,9 +492,17 @@ Item {
         }
       }
     }
+    onExited: function(code) {
+      scanTimeout.stop()
+    }
   }
 
-  Process { id: saveProc }
+  Process {
+    id: saveProc
+    onExited: function(code) {
+      saveTimeout.stop()
+    }
+  }
   Process { id: openUrlProc }
 
   // Per-monitor double-buffered slow-crossfade wallpaper surfaces

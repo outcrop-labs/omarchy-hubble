@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "outcrop.hubble",
   "name": "Hubble",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Outcrop Labs",
   "homepage": "https://github.com/outcrop-labs/omarchy-hubble",
   "license": "MIT",

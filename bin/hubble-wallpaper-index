@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """
-hubble-wallpaper-index — Scans the plugin's bundled default Hubble wallpapers AND any
-user/ComfyUI wallpaper directories, enriching every image with its official NASA/ESA title,
-science description, and esahubble.org / esawebb.org / science.nasa.gov URL parsed from
-CREDITS.txt and Notable/CREDITS.txt.
+hubble-wallpaper-index — Bounded, symlink-safe scanner for bundled and user Hubble
+wallpapers, enriched with NASA/ESA metadata from CREDITS.txt and Notable/CREDITS.txt.
 
-Outputs a single JSON object to stdout for the outcrop.hubble Omarchy shell plugin.
+Enforces strict file-count, depth, byte-size, and wall-clock time limits so large
+directory trees or stalled mounts cannot hang indexing or exhaust shell memory.
 """
 
 from __future__ import annotations
@@ -14,7 +13,9 @@ import argparse
 import json
 import os
 import re
+import stat
 import sys
+import time
 from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
@@ -23,24 +24,70 @@ IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 ENTRY_RE = re.compile(r"^(\d{3,4})\s{2,}(.+)$")
 URL_RE = re.compile(r"^https://(esahubble\.org|esawebb\.org|science\.nasa\.gov)/[^\s]+$")
 
+# Hard resource bounds
+MAX_SCAN_SECONDS = 5.0
+MAX_DEPTH = 4
+MAX_FILES_SCANNED = 5000
+MAX_PROBE_ENTRIES = 500
+MAX_ITEMS = 2000
+MAX_CREDITS_BYTES = 1024 * 1024      # 1 MiB max per CREDITS.txt
+MAX_OUTPUT_BYTES = 1024 * 1024       # 1 MiB max JSON stdout
 
-def _has_images(path: Path) -> bool:
-    if not path.is_dir():
-        return False
-    for p in path.rglob("*"):
-        if p.is_file() and not p.name.startswith(".") and p.suffix.lower() in IMAGE_EXTS:
-            return True
+
+def _bounded_walk(root: Path, deadline: float, max_entries: int):
+    """Yield regular image Paths under root with strict depth, count, symlink, and time limits."""
+    if not root.is_dir() or root.is_symlink():
+        return
+    base_str = str(root)
+    base_depth = base_str.rstrip(os.sep).count(os.sep)
+    seen = 0
+
+    for dirpath, dirnames, filenames in os.walk(base_str, topdown=True, followlinks=False):
+        if time.monotonic() >= deadline or seen >= max_entries:
+            break
+        cur_depth = dirpath.rstrip(os.sep).count(os.sep) - base_depth
+        # Prune hidden directories, symlinked directories, and directories beyond MAX_DEPTH
+        if cur_depth >= MAX_DEPTH:
+            dirnames[:] = []
+        else:
+            dirnames[:] = sorted(
+                d for d in dirnames
+                if not d.startswith(".") and not os.path.islink(os.path.join(dirpath, d))
+            )
+
+        for fname in sorted(filenames):
+            seen += 1
+            if seen > max_entries or time.monotonic() >= deadline:
+                return
+            if fname.startswith("."):
+                continue
+            ext = os.path.splitext(fname)[1].lower()
+            if ext not in IMAGE_EXTS:
+                continue
+            full = os.path.join(dirpath, fname)
+            try:
+                st = os.lstat(full)
+            except OSError:
+                continue
+            if not stat.S_ISREG(st.st_mode):
+                continue
+            yield Path(full)
+
+
+def _has_images(path: Path, deadline: float) -> bool:
+    for _ in _bounded_walk(path, deadline, MAX_PROBE_ENTRIES):
+        return True
     return False
 
 
-def resolve_user_wallpaper_dir(explicit: str) -> Path | None:
+def resolve_user_wallpaper_dir(explicit: str, deadline: float) -> Path | None:
     if explicit:
         p = Path(os.path.expanduser(explicit))
-        return p if p.is_dir() else None
+        return p if (p.is_dir() and not p.is_symlink()) else None
     env_dir = os.environ.get("HUBBLE_WALLPAPER_DIR", "").strip()
     if env_dir:
         p = Path(os.path.expanduser(env_dir))
-        return p if p.is_dir() else None
+        return p if (p.is_dir() and not p.is_symlink()) else None
 
     home = Path.home()
     candidates = [
@@ -49,8 +96,15 @@ def resolve_user_wallpaper_dir(explicit: str) -> Path | None:
         home / "Pictures" / "Hubble-Wallpapers",
     ]
     for c in candidates:
-        if _has_images(c):
-            return c
+        if time.monotonic() >= deadline:
+            break
+        try:
+            # Allow a top-level convenience symlink like ~/ComfyUI -> /mnt/storage/comfyui
+            resolved = c.resolve(strict=True)
+        except OSError:
+            continue
+        if _has_images(resolved, deadline):
+            return resolved
     return None
 
 
@@ -58,13 +112,15 @@ def resolve_credits_dirs(explicit: str, user_wp_dir: Path | None) -> list[Path]:
     dirs: list[Path] = []
 
     def add(p: Path | None) -> None:
-        if p is None or not p.is_dir():
+        if p is None:
             return
-        rp = p.resolve()
-        if rp not in dirs:
+        try:
+            rp = p.resolve(strict=True)
+        except OSError:
+            return
+        if rp.is_dir() and rp not in dirs:
             dirs.append(rp)
 
-    # Bundled CREDITS.txt first (base), then user directories override/extend
     add(BUNDLED_DIR)
     if explicit:
         add(Path(os.path.expanduser(explicit)))
@@ -77,16 +133,44 @@ def resolve_credits_dirs(explicit: str, user_wp_dir: Path | None) -> list[Path]:
     return dirs
 
 
-def parse_credits(credits_path: Path, subfolder: str = "") -> dict[str, dict]:
-    """Parse ESA/Hubble CREDITS.txt entries keyed by relative stem, bare stem, and number."""
+def _read_regular_text_bounded(path: Path, max_bytes: int) -> str | None:
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        fd = os.open(str(path), flags)
+    except OSError:
+        return None
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            return None
+        chunks: list[bytes] = []
+        remaining = max_bytes
+        while remaining > 0:
+            chunk = os.read(fd, min(65536, remaining))
+            if not chunk:
+                break
+            chunks.append(chunk)
+            remaining -= len(chunk)
+        return b"".join(chunks).decode("utf-8", errors="replace")
+    finally:
+        os.close(fd)
+
+
+def parse_credits(credits_path: Path, subfolder: str, deadline: float) -> dict[str, dict]:
+    """Parse ESA/Hubble CREDITS.txt entries with strict byte and time bounds."""
     entries: dict[str, dict] = {}
-    if not credits_path.is_file():
+    if time.monotonic() >= deadline:
+        return entries
+    raw = _read_regular_text_bounded(credits_path, MAX_CREDITS_BYTES)
+    if not raw:
         return entries
 
-    lines = credits_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    lines = raw.splitlines()
     i = 0
     n = len(lines)
     while i < n:
+        if len(entries) >= MAX_ITEMS * 3 or time.monotonic() >= deadline:
+            break
         m = ENTRY_RE.match(lines[i])
         if not m:
             i += 1
@@ -98,7 +182,8 @@ def parse_credits(credits_path: Path, subfolder: str = "") -> dict[str, dict]:
         block: list[str] = []
         i += 1
         while i < n and lines[i].strip() != "" and not ENTRY_RE.match(lines[i]):
-            block.append(lines[i].strip())
+            if len(block) < 16:
+                block.append(lines[i].strip())
             i += 1
 
         title = stem
@@ -133,16 +218,13 @@ def parse_credits(credits_path: Path, subfolder: str = "") -> dict[str, dict]:
     return entries
 
 
-def _scan_dir(base_dir: Path, credits: dict[str, dict], out_by_stem: dict[str, dict]) -> None:
-    if not base_dir.is_dir():
-        return
-    files = sorted(
-        p for p in base_dir.rglob("*")
-        if p.is_file()
-        and not p.name.startswith(".")
-        and p.suffix.lower() in IMAGE_EXTS
-    )
-    for p in files:
+def _scan_dir(base_dir: Path, credits: dict[str, dict], out_by_stem: dict[str, dict], deadline: float) -> bool:
+    """Scan base_dir into out_by_stem. Returns True if truncated by limits."""
+    truncated = False
+    for p in _bounded_walk(base_dir, deadline, MAX_FILES_SCANNED):
+        if len(out_by_stem) >= MAX_ITEMS:
+            truncated = True
+            break
         rel = p.relative_to(base_dir)
         rel_stem = rel.with_suffix("").as_posix()
         stem = p.stem
@@ -174,33 +256,50 @@ def _scan_dir(base_dir: Path, credits: dict[str, dict], out_by_stem: dict[str, d
             "url": meta["url"],
             "collection": meta["collection"],
         }
+    if time.monotonic() >= deadline:
+        truncated = True
+    return truncated
 
 
 def build_index(explicit_wp: str, explicit_credits: str, bundled_only: bool) -> dict:
-    user_wp_dir = None if bundled_only else resolve_user_wallpaper_dir(explicit_wp)
+    deadline = time.monotonic() + MAX_SCAN_SECONDS
+    user_wp_dir = None if bundled_only else resolve_user_wallpaper_dir(explicit_wp, deadline)
     credits_dirs = [BUNDLED_DIR] if bundled_only else resolve_credits_dirs(explicit_credits, user_wp_dir)
 
     credits: dict[str, dict] = {}
     for cdir in credits_dirs:
-        credits.update(parse_credits(cdir / "CREDITS.txt", ""))
-        credits.update(parse_credits(cdir / "Notable" / "CREDITS.txt", "Notable"))
+        if time.monotonic() >= deadline:
+            break
+        credits.update(parse_credits(cdir / "CREDITS.txt", "", deadline))
+        credits.update(parse_credits(cdir / "Notable" / "CREDITS.txt", "Notable", deadline))
 
-    # Load bundled default set first, then overlay user/ComfyUI wallpapers (same relStem
-    # upgrades to user's local copy, while extra user/Notable images join the pool).
     by_stem: dict[str, dict] = {}
-    if not explicit_wp:
-        _scan_dir(BUNDLED_DIR, credits, by_stem)
+    truncated = False
+    if not explicit_wp and BUNDLED_DIR.is_dir():
+        truncated = _scan_dir(BUNDLED_DIR, credits, by_stem, deadline) or truncated
     if user_wp_dir is not None and user_wp_dir.resolve() != BUNDLED_DIR.resolve():
-        _scan_dir(user_wp_dir, credits, by_stem)
+        truncated = _scan_dir(user_wp_dir, credits, by_stem, deadline) or truncated
 
-    items = [by_stem[k] for k in sorted(by_stem)]
-    return {
+    items = [by_stem[k] for k in sorted(by_stem)][:MAX_ITEMS]
+
+    # Enforce strict MAX_OUTPUT_BYTES ceiling on serialized JSON output
+    payload = {
         "bundledDir": str(BUNDLED_DIR),
         "userWallpaperDir": str(user_wp_dir) if user_wp_dir else "",
         "creditsDirs": [str(d) for d in credits_dirs],
         "count": len(items),
+        "truncated": truncated,
         "items": items,
     }
+    encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    if len(encoded) > MAX_OUTPUT_BYTES:
+        while items and len(encoded) > MAX_OUTPUT_BYTES:
+            items = items[: max(1, (len(items) * 3) // 4)]
+            payload["items"] = items
+            payload["count"] = len(items)
+            payload["truncated"] = True
+            encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    return payload
 
 
 def main() -> None:

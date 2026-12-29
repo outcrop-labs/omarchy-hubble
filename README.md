@@ -94,7 +94,7 @@ omarchy bar set outcrop.hubble cooldownMinutes 10
 
 This plugin runs unsandboxed inside `omarchy-shell` when enabled. It requires no elevated privileges, modifies no user configuration files, and makes **zero background network requests**:
 
-- **Commands executed**: `python3 bin/hubble-wallpaper-index` (reads local wallpaper & `CREDITS.txt` files), `python3 -c` (atomically writes `~/.local/state/omarchy/hubble-wallpapers.json`), `cat` (reads that state file), and `xdg-open` (only when you explicitly click a learn-more link matching `^https://(esahubble\.org|esawebb\.org|science\.nasa\.gov)/`).
+- **Commands executed**: `python3 bin/hubble-wallpaper-index` (bounded directory & `CREDITS.txt` scanner with depth, file-count, byte, and time limits), `python3 bin/hubble-state-io` (symlink-safe, bounded atomic reader/writer using `O_NOFOLLOW`, `tempfile.mkstemp` `0600` temp files, and `fstat` checks for `~/.local/state/omarchy/hubble-wallpapers.json`), and `xdg-open` (only when you explicitly click a learn-more link matching `^https://(esahubble\.org|esawebb\.org|science\.nasa\.gov)/`).
 - **UI safety**: All dynamic strings from `CREDITS.txt` are rendered strictly as `Text.PlainText`.
 
 ## Adding & Processing New Photos (Humans & Agents)
