@@ -2,9 +2,19 @@
 
 Per-monitor **Hubble Space Telescope** wallpaper rotator for the [Omarchy](https://omarchy.org/) shell—**pre-loaded with all 100 denoised, 4K-upscaled ESA/Hubble Top 100 wallpapers**, slow cinema-grade crossfades, a strict 10-minute cross-monitor cooldown, and an interactive bar panel showing live NASA/ESA science descriptions with direct `esahubble.org` links for every monitor.
 
-![Hubble preview](preview.png)
+![Hubble hero preview](preview.png)
 
 Also includes the **ComfyUI streaming batch pipeline** (`comfyui/`) and an **[AGENTS.md](AGENTS.md)** runbook so you or your coding agent can add and process new Hubble, JWST, or NASA images seamlessly.
+
+## Screenshots
+
+### Bar Widget & Deep-Space Info Panel
+
+![Hubble bar widget and NOW ORBITING panel](screenshots/panel.png)
+
+### Blank Desktop Example
+
+![Blank Omarchy desktop with live Hubble wallpaper](screenshots/desktop.png)
 
 ## Features
 
@@ -82,7 +92,7 @@ omarchy bar set outcrop.hubble cooldownMinutes 10
 
 ## Security & Privacy
 
-This plugin runs unsandboxed inside `omarchy-shell` when enabled. No `sudo` or `pkexec` is required, no user configs are modified, and the plugin makes **zero background network requests**:
+This plugin runs unsandboxed inside `omarchy-shell` when enabled. It requires no elevated privileges, modifies no user configuration files, and makes **zero background network requests**:
 
 - **Commands executed**: `python3 bin/hubble-wallpaper-index` (reads local wallpaper & `CREDITS.txt` files), `python3 -c` (atomically writes `~/.local/state/omarchy/hubble-wallpapers.json`), `cat` (reads that state file), and `xdg-open` (only when you explicitly click a learn-more link matching `^https://(esahubble\.org|esawebb\.org|science\.nasa\.gov)/`).
 - **UI safety**: All dynamic strings from `CREDITS.txt` are rendered strictly as `Text.PlainText`.
