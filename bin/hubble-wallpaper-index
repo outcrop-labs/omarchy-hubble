@@ -3,8 +3,8 @@
 hubble-wallpaper-index — Bounded, symlink-safe scanner for bundled and user Hubble
 wallpapers, enriched with NASA/ESA metadata from CREDITS.txt and Notable/CREDITS.txt.
 
-Enforces strict file-count, depth, byte-size, and wall-clock time limits so large
-directory trees or stalled mounts cannot hang indexing or exhaust shell memory.
+Enforces strict total-entry (files + dirs), depth, byte-size, and wall-clock time
+limits using streaming os.scandir traversal and single-pass byte-budgeted serialization.
 """
 
 from __future__ import annotations
@@ -27,51 +27,62 @@ URL_RE = re.compile(r"^https://(esahubble\.org|esawebb\.org|science\.nasa\.gov)/
 # Hard resource bounds
 MAX_SCAN_SECONDS = 5.0
 MAX_DEPTH = 4
-MAX_FILES_SCANNED = 5000
-MAX_PROBE_ENTRIES = 500
-MAX_ITEMS = 2000
-MAX_CREDITS_BYTES = 1024 * 1024      # 1 MiB max per CREDITS.txt
-MAX_OUTPUT_BYTES = 1024 * 1024       # 1 MiB max JSON stdout
+MAX_ENTRIES_SCANNED = 5000          # Total dirents (files + dirs) inspected per scan
+MAX_PROBE_ENTRIES = 500             # Total dirents inspected during auto-detect probe
+MAX_ITEMS = 2000                    # Max image records returned
+MAX_CREDITS_BYTES = 1024 * 1024     # 1 MiB max per CREDITS.txt
+MAX_OUTPUT_BYTES = 1024 * 1024      # 1 MiB max serialized JSON stdout
 
 
 def _bounded_walk(root: Path, deadline: float, max_entries: int):
-    """Yield regular image Paths under root with strict depth, count, symlink, and time limits."""
+    """Streaming os.scandir DFS that counts every dirent (both directories and files)
+    against max_entries before storing or sorting, never follows symlinks, and stops
+    immediately on deadline or budget exhaustion."""
     if not root.is_dir() or root.is_symlink():
         return
-    base_str = str(root)
-    base_depth = base_str.rstrip(os.sep).count(os.sep)
+    stack: list[tuple[str, int]] = [(str(root), 0)]
     seen = 0
 
-    for dirpath, dirnames, filenames in os.walk(base_str, topdown=True, followlinks=False):
+    while stack:
         if time.monotonic() >= deadline or seen >= max_entries:
-            break
-        cur_depth = dirpath.rstrip(os.sep).count(os.sep) - base_depth
-        # Prune hidden directories, symlinked directories, and directories beyond MAX_DEPTH
-        if cur_depth >= MAX_DEPTH:
-            dirnames[:] = []
-        else:
-            dirnames[:] = sorted(
-                d for d in dirnames
-                if not d.startswith(".") and not os.path.islink(os.path.join(dirpath, d))
-            )
+            return
+        dirpath, depth = stack.pop()
+        subdirs: list[tuple[str, str]] = []
+        files: list[tuple[str, str]] = []
 
-        for fname in sorted(filenames):
-            seen += 1
-            if seen > max_entries or time.monotonic() >= deadline:
-                return
-            if fname.startswith("."):
-                continue
-            ext = os.path.splitext(fname)[1].lower()
-            if ext not in IMAGE_EXTS:
-                continue
-            full = os.path.join(dirpath, fname)
-            try:
-                st = os.lstat(full)
-            except OSError:
-                continue
-            if not stat.S_ISREG(st.st_mode):
-                continue
-            yield Path(full)
+        try:
+            with os.scandir(dirpath) as it:
+                for entry in it:
+                    seen += 1
+                    if seen > max_entries or time.monotonic() >= deadline:
+                        # Yield any already-collected regular files from this bounded batch, then stop
+                        for _, fpath in sorted(files, key=lambda pair: pair[0]):
+                            yield Path(fpath)
+                        return
+                    name = entry.name
+                    if name.startswith("."):
+                        continue
+                    try:
+                        if entry.is_symlink():
+                            continue
+                        if entry.is_dir(follow_symlinks=False):
+                            if depth < MAX_DEPTH:
+                                subdirs.append((name, entry.path))
+                        elif entry.is_file(follow_symlinks=False):
+                            if os.path.splitext(name)[1].lower() in IMAGE_EXTS:
+                                files.append((name, entry.path))
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+
+        for _, fpath in sorted(files, key=lambda pair: pair[0]):
+            yield Path(fpath)
+
+        if subdirs:
+            subdirs.sort(key=lambda pair: pair[0], reverse=True)
+            for _, subpath in subdirs:
+                stack.append((subpath, depth + 1))
 
 
 def _has_images(path: Path, deadline: float) -> bool:
@@ -99,7 +110,6 @@ def resolve_user_wallpaper_dir(explicit: str, deadline: float) -> Path | None:
         if time.monotonic() >= deadline:
             break
         try:
-            # Allow a top-level convenience symlink like ~/ComfyUI -> /mnt/storage/comfyui
             resolved = c.resolve(strict=True)
         except OSError:
             continue
@@ -207,8 +217,8 @@ def parse_credits(credits_path: Path, subfolder: str, deadline: float) -> dict[s
             "number": num,
             "title": title[:140],
             "description": description,
-            "url": url if URL_RE.match(url) else "",
-            "collection": "Notable" if subfolder else "ESA/Hubble Top 100",
+            "url": (url[:512] if URL_RE.match(url) else ""),
+            "collection": ("Notable" if subfolder else "ESA/Hubble Top 100")[:64],
         }
         rel_key = f"{subfolder}/{stem}" if subfolder else stem
         entries[rel_key] = meta
@@ -221,7 +231,7 @@ def parse_credits(credits_path: Path, subfolder: str, deadline: float) -> dict[s
 def _scan_dir(base_dir: Path, credits: dict[str, dict], out_by_stem: dict[str, dict], deadline: float) -> bool:
     """Scan base_dir into out_by_stem. Returns True if truncated by limits."""
     truncated = False
-    for p in _bounded_walk(base_dir, deadline, MAX_FILES_SCANNED):
+    for p in _bounded_walk(base_dir, deadline, MAX_ENTRIES_SCANNED):
         if len(out_by_stem) >= MAX_ITEMS:
             truncated = True
             break
@@ -249,19 +259,46 @@ def _scan_dir(base_dir: Path, credits: dict[str, dict], out_by_stem: dict[str, d
             }
         )
         out_by_stem[rel_stem] = {
-            "path": str(p),
-            "relStem": rel_stem,
-            "title": meta["title"],
-            "description": meta["description"],
-            "url": meta["url"],
-            "collection": meta["collection"],
+            "path": str(p)[:1024],
+            "relStem": rel_stem[:512],
+            "title": meta["title"][:140],
+            "description": meta["description"][:360],
+            "url": meta["url"][:512],
+            "collection": meta["collection"][:64],
         }
     if time.monotonic() >= deadline:
         truncated = True
     return truncated
 
 
-def build_index(explicit_wp: str, explicit_credits: str, bundled_only: bool) -> dict:
+def _fit_items_to_budget(base_payload: dict, items: list[dict], max_bytes: int) -> dict:
+    """Single-pass O(N) byte-budgeted packing — guaranteed to terminate and never exceed max_bytes."""
+    payload = dict(base_payload)
+    payload["items"] = []
+    payload["count"] = 0
+    # Reserve conservative margin for count/truncated fields and JSON separators
+    overhead = len(json.dumps(payload, ensure_ascii=False).encode("utf-8")) + 64
+    budget = max(0, max_bytes - overhead)
+
+    fitted: list[dict] = []
+    used = 0
+    truncated = bool(payload.get("truncated", False))
+
+    for item in items:
+        item_size = len(json.dumps(item, ensure_ascii=False).encode("utf-8")) + 2
+        if used + item_size > budget:
+            truncated = True
+            break
+        fitted.append(item)
+        used += item_size
+
+    payload["items"] = fitted
+    payload["count"] = len(fitted)
+    payload["truncated"] = truncated
+    return payload
+
+
+def build_index(explicit_wp: str, explicit_credits: str, bundled_only: bool, max_output_bytes: int = MAX_OUTPUT_BYTES) -> dict:
     deadline = time.monotonic() + MAX_SCAN_SECONDS
     user_wp_dir = None if bundled_only else resolve_user_wallpaper_dir(explicit_wp, deadline)
     credits_dirs = [BUNDLED_DIR] if bundled_only else resolve_credits_dirs(explicit_credits, user_wp_dir)
@@ -280,26 +317,16 @@ def build_index(explicit_wp: str, explicit_credits: str, bundled_only: bool) -> 
     if user_wp_dir is not None and user_wp_dir.resolve() != BUNDLED_DIR.resolve():
         truncated = _scan_dir(user_wp_dir, credits, by_stem, deadline) or truncated
 
-    items = [by_stem[k] for k in sorted(by_stem)][:MAX_ITEMS]
-
-    # Enforce strict MAX_OUTPUT_BYTES ceiling on serialized JSON output
-    payload = {
+    sorted_items = [by_stem[k] for k in sorted(by_stem)][:MAX_ITEMS]
+    base_payload = {
         "bundledDir": str(BUNDLED_DIR),
         "userWallpaperDir": str(user_wp_dir) if user_wp_dir else "",
         "creditsDirs": [str(d) for d in credits_dirs],
-        "count": len(items),
+        "count": 0,
         "truncated": truncated,
-        "items": items,
+        "items": [],
     }
-    encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    if len(encoded) > MAX_OUTPUT_BYTES:
-        while items and len(encoded) > MAX_OUTPUT_BYTES:
-            items = items[: max(1, (len(items) * 3) // 4)]
-            payload["items"] = items
-            payload["count"] = len(items)
-            payload["truncated"] = True
-            encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    return payload
+    return _fit_items_to_budget(base_payload, sorted_items, max_output_bytes)
 
 
 def main() -> None:
@@ -307,9 +334,11 @@ def main() -> None:
     parser.add_argument("--wallpaper-dir", default="", help="Optional user directory containing wallpapers (replaces bundled scan if set)")
     parser.add_argument("--credits-dir", default="", help="Optional directory containing CREDITS.txt (and optional Notable/CREDITS.txt)")
     parser.add_argument("--bundled-only", action="store_true", help="Only scan the plugin's bundled wallpapers/ directory")
+    parser.add_argument("--max-output-bytes", type=int, default=MAX_OUTPUT_BYTES, help="Hard byte limit on JSON output")
     args = parser.parse_args()
 
-    json.dump(build_index(args.wallpaper_dir, args.credits_dir, args.bundled_only), sys.stdout, ensure_ascii=False)
+    limit = max(256, min(MAX_OUTPUT_BYTES, args.max_output_bytes))
+    json.dump(build_index(args.wallpaper_dir, args.credits_dir, args.bundled_only, limit), sys.stdout, ensure_ascii=False)
     sys.stdout.write("\n")
 
 

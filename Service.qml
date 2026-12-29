@@ -335,7 +335,9 @@ Item {
       lastShownAt: lastShownAt
     })
     if (payload.length > maxStateBytes) return
-    saveProc.command = ["python3", stateIoBin, "write", statePath, payload]
+    saveProc.payload = payload
+    saveProc.stdinEnabled = true
+    saveProc.command = ["python3", stateIoBin, "write", statePath]
     saveProc.running = true
     saveTimeout.restart()
   }
@@ -431,7 +433,8 @@ Item {
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
-        loadStateTimeout.stop()
+        if (!root) return
+        if (loadStateTimeout) loadStateTimeout.stop()
         var raw = String(text || "").trim()
         if (raw.length > 0 && raw.length <= root.maxStateBytes && raw.charAt(0) === "{") {
           try {
@@ -460,7 +463,8 @@ Item {
       }
     }
     onExited: function(code) {
-      loadStateTimeout.stop()
+      if (!root) return
+      if (loadStateTimeout) loadStateTimeout.stop()
       if (!root.stateLoaded) {
         root.stateLoaded = true
         root.refreshCatalog(false)
@@ -473,7 +477,8 @@ Item {
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
-        scanTimeout.stop()
+        if (!root) return
+        if (scanTimeout) scanTimeout.stop()
         var raw = String(text || "").trim()
         var doShuffle = root.pendingShuffleAfterScan
         root.pendingShuffleAfterScan = false
@@ -493,14 +498,23 @@ Item {
       }
     }
     onExited: function(code) {
-      scanTimeout.stop()
+      if (scanTimeout) scanTimeout.stop()
     }
   }
 
   Process {
     id: saveProc
+    property string payload: ""
+    onStarted: {
+      if (stdinEnabled) {
+        write(payload)
+        payload = ""
+        stdinEnabled = false
+      }
+    }
     onExited: function(code) {
-      saveTimeout.stop()
+      payload = ""
+      if (saveTimeout) saveTimeout.stop()
     }
   }
   Process { id: openUrlProc }
